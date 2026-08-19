@@ -2,8 +2,8 @@
 
 ## Current Status
 > **v3.0.1 shipped.** Site live at [joet.build](https://www.joet.build).
-> **v4 direction chosen (2026-08-19): Marquee, Direction F.**
-> Open question: which of the four hero treatments in `mockups/06-marquee-hero-options.html` replaces the current two-word hero.
+> **v4 direction chosen (2026-08-19): Marquee, Direction F. Hero leaning F3 (Band).**
+> Open question: the F3 headline size. Use `mockups/06-marquee-hero-f3-size.html` to pick a vw value.
 > No production code has changed. Nothing in `app/` or `components/` was touched.
 
 ---
@@ -87,7 +87,7 @@ Triggered by `$impeccable critique` finding multiple anti-pattern violations and
 
 ## Next Steps (v4, Marquee)
 
-1. **Pick a hero** from `mockups/06-marquee-hero-options.html` (F1 Lockup / F2 Diptych / F3 Band / F4 Statement). Everything else in Marquee is settled.
+1. **Set the F3 headline size** using `mockups/06-marquee-hero-f3-size.html`, then build F3 into `mockups/06-marquee.html`. Everything else in Marquee is settled.
 2. Build the chosen hero into `mockups/06-marquee.html` so the whole page can be read as one piece.
 3. Rewrite `DESIGN_SYSTEM.md` for the Marquee register before touching any component. Fonts become Bricolage Grotesque + Work Sans; palette becomes bone / ink / one steel blue.
 4. Port into `app/` and `components/`, one section at a time. The scroll-reveal script in the probe is vanilla; the real site already has `components/ScrollReveal.tsx`, so reuse that rather than porting the script.
@@ -186,3 +186,22 @@ User picked Direction F (Marquee) and raised four points. All four are done and 
 **4. Accessibility.** Ran a real contrast pass, converting every OKLCH token to sRGB and computing WCAG ratios rather than asserting compliance. One failure found: the accent on the hover band at 4.04:1. Accent darkened to `oklch(0.48 0.16 252)`, now 4.77:1 there and 5.39:1 elsewhere; all nine pairs pass AA for normal text. Also fixed the availability strip, which was `aria-hidden` on desktop and `display: none` on mobile, so the line reached nobody using a screen reader. It is now exposed, and reflows to a horizontal bar on narrow screens instead of vanishing.
 
 Bugs found and fixed while verifying the hero options: F1 was cropping the diagram's convergence and LAUNCH node, so it now bleeds to the page edge instead; F3's headline was capped at 232px and therefore fit inside wide viewports rather than bleeding, and Chrome clamps overflowing centred text to the start edge, so it needed negative inline margins to crop evenly (now 118px each side, no sideways page scroll); F4 was scaling a 160px thumbnail mark up to 480px, so it now uses the full diagram.
+
+### Session 7 - F3 chosen, headline sized (2026-08-19)
+
+User leaned F3 (Band) but said the headline was far too large.
+
+**The constraint worth knowing.** "NATIONAL SCALE" renders at roughly 6.92px of width per 1px of font-size in Bricolage Grotesque 800. For the line to outrun the window and crop, the size has to be about **14.4vw or more**. On a 1940px window that is still 279px. So the crop and a small headline are mutually exclusive: below the threshold F3 stops being a cropped poster and becomes a large headline sitting over the credential band. Both are defensible, but it is a fork, not a slider.
+
+Built `mockups/06-marquee-hero-f3-size.html` so the size can be chosen by eye rather than argued about: a slider drives `--hero-size`, and the readout gives the vw value, the pixel equivalent on the current window, and which of three states the line is in.
+
+| State | Condition | Alignment |
+|---|---|---|
+| Cropping | text wider than the window | centred, cut evenly both sides |
+| Full width | wider than the margins but not the window | centred, touches the edges |
+| Inside margins | fits within the gutters | left aligned, like any other headline |
+
+Two bugs found and fixed while verifying:
+
+- The first version used a hard-coded 14.4vw threshold. Between 14.2 and 14.4vw it reported "not cropping" and switched to left alignment, but the line still spilled 24px off the right, because the switch point depends on the gutter as well as the window. It now measures the rendered glyph run and decides from that. Verified across ten sizes from 7vw to 18vw: no state where the label disagrees with the geometry, and no sideways page scroll at any size.
+- The F3 watermark used the full demand diagram. Once the headline shrank, the diagram's labels showed through the wash and read as stray text on the page. Swapped to the wordless mark at slightly higher opacity.
