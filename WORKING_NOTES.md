@@ -223,3 +223,26 @@ A long detour went into what looked like the reveal animation being broken: noth
 It did surface a real flaw though. The stagger was set as an inline `transition-delay` on every revealed element, which left each one carrying a zero-duration delayed transition even at rest. That is what held elements at the wrong opacity once the rule stopped matching. The delay now lives in a `--rv-delay` custom property that only the revealed state reads, so a resting element has no transition at all. Verified: zero stray transitions on a resting element, and removing the enabling class restores all 24 elements to full opacity immediately, where before 15 stayed stuck.
 
 Also added a `beforeprint` handler that reveals everything, so printing cannot drop content the reader has not scrolled past.
+
+### Session 9 - availability copy removed, preview published (2026-08-19)
+
+User is no longer job hunting, so the availability line comes out.
+
+Changed in the Marquee family only:
+
+| Where | Was | Now |
+|---|---|---|
+| Edge strip | Open to senior digital leadership roles / North America | Senior Director of Digital Delivery / North America |
+| Closing paragraph | Open to senior roles and conversations around... | Always glad to talk about... |
+| Hero option chips (5) | Open to senior digital leadership roles | Senior Director of Digital Delivery |
+
+The edge strip kept its text rather than being emptied, because the strip is a signature element of the direction and an empty black bar would read as a mistake.
+
+**Still carrying the old line, deliberately not changed yet:**
+- `components/Hero.tsx` and `components/CTA.tsx`, which is the live site at joet.build. This is public and now factually wrong, but changing it is outward-facing and needs a deploy, so it waits on the user.
+- `mockups/01` through `05` and `07`. Archived probes, dead ends, left as historical record.
+- `PRODUCT.md`, whose stated purpose is still "lands Joe a senior digital delivery role". **This is the bigger open question.** The whole v4 direction was designed against that goal, and the design tooling reads this file. If the site's job has changed, PRODUCT.md needs rewriting before the port, or the port will optimise for the wrong outcome.
+
+**Preview published.** The mockup was packaged as a self-contained page (four diagrams inlined as base64, off-repo links neutralised) and published as an Artifact so it can be opened on a phone: https://claude.ai/code/artifact/bdbbde2b-913d-447a-a77d-da39af1752fa
+
+The build script lives in the session scratchpad, not the repo. To refresh the preview after a change, rebuild and republish the same file path.
