@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction F — Marquee · joet.build</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bone: oklch(0.935 0.012 92);
+    --bone-2: oklch(0.895 0.014 92);
+    --ink: oklch(0.175 0.015 275);
+    --ink-soft: oklch(0.40 0.014 275);
+    --bone-on-ink: oklch(0.93 0.012 92);
+    --soft-on-ink: oklch(0.755 0.012 275);
+    --accent: oklch(0.52 0.16 252);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--bone);
+    color: var(--ink);
+    font-family: 'Work Sans', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.62;
+    overflow-x: clip;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+  .skip { position: absolute; left: -9999px; top: 0; background: var(--ink); color: var(--bone-on-ink); padding: 12px 20px; z-index: 60; }
+  .skip:focus { left: 0; }
+
+  .display {
+    font-family: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 800;
+    font-variation-settings: 'opsz' 96;
+    letter-spacing: -0.045em;
+    line-height: 0.84;
+    margin: 0;
+  }
+
+  .gutter { padding-inline: clamp(20px, 4vw, 56px); }
+  .label { font-size: 11px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink-soft); }
+
+  /* ---------- edge marquee ---------- */
+  .edge {
+    position: fixed;
+    left: 0; top: 0; bottom: 0;
+    width: 44px;
+    background: var(--ink);
+    color: var(--bone-on-ink);
+    display: grid;
+    place-items: center;
+    z-index: 40;
+  }
+  .edge span {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .shell { margin-left: 44px; }
+
+  /* ---------- nav ---------- */
+  .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; padding-block: 20px; }
+  .nav .mark { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.03em; }
+  .nav nav { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 30px); }
+  .nav nav a { color: var(--ink); font-size: 14px; font-weight: 500; }
+
+  /* ---------- hero ---------- */
+  .hero { padding-block: clamp(24px, 3vw, 40px) clamp(48px, 6vw, 80px); }
+  .hero h1 {
+    font-size: clamp(58px, 13.4vw, 210px);
+    text-transform: uppercase;
+    margin-left: -0.055em;
+  }
+  .hero h1 .thin { font-weight: 600; letter-spacing: -0.03em; }
+  .hero h1 .rule { display: block; height: 6px; background: var(--ink); margin-block: clamp(10px, 1.4vw, 20px); }
+  .hero h1 .blue { color: var(--accent); }
+
+  .hero-foot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, auto);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: end;
+    margin-top: clamp(28px, 3.4vw, 44px);
+  }
+  .hero-foot p { margin: 0; font-size: clamp(16px, 1.5vw, 19px); line-height: 1.5; max-width: 46ch; color: var(--ink-soft); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .btn { display: inline-flex; align-items: center; min-height: 52px; padding-inline: 26px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; transition: background-color 200ms cubic-bezier(0.22,1,0.36,1), color 200ms cubic-bezier(0.22,1,0.36,1); }
+  .btn-solid { background: var(--ink); color: var(--bone-on-ink); }
+  .btn-solid:hover { background: var(--accent); text-decoration: none; }
+  .btn-ghost { border: 2px solid var(--ink); color: var(--ink); }
+  .btn-ghost:hover { background: var(--ink); color: var(--bone-on-ink); text-decoration: none; }
+
+  /* ---------- overlapping figures ---------- */
+  .figures { background: var(--ink); color: var(--bone-on-ink); padding-block: clamp(44px, 5.6vw, 76px) clamp(60px, 7vw, 96px); }
+  .figures .label { color: var(--soft-on-ink); }
+  .fig-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 30px; }
+  .fig { position: relative; }
+  .fig:nth-child(2) { transform: translateY(clamp(14px, 2vw, 32px)); }
+  .fig:nth-child(3) { transform: translateY(clamp(28px, 4vw, 64px)); }
+  .fig .n {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    font-size: clamp(64px, 12vw, 176px);
+    line-height: 0.78;
+    letter-spacing: -0.06em;
+    margin-left: -0.05em;
+  }
+  .fig:nth-child(3) .n { color: oklch(0.72 0.13 252); }
+  .fig .c { margin-top: 14px; font-size: 15px; line-height: 1.45; color: var(--soft-on-ink); max-width: 24ch; }
+
+  /* ---------- work slabs ---------- */
+  .slab { border-top: 3px solid var(--ink); display: block; color: inherit; }
+  .slab:first-of-type { border-top: none; }
+  .slab-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr); gap: clamp(24px, 4vw, 56px); align-items: center; padding-block: clamp(36px, 4.6vw, 64px); }
+  .slab:nth-of-type(even) .slab-in { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr); }
+  .slab:nth-of-type(even) .slab-copy { order: 2; }
+  .slab:hover { background: var(--bone-2); text-decoration: none; }
+  .slab .no { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(30px, 3.6vw, 52px); line-height: 1; letter-spacing: -0.04em; color: var(--accent); }
+  .slab h3 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(24px, 3.1vw, 46px); line-height: 1.02; letter-spacing: -0.04em; margin: 14px 0 0; text-wrap: balance; }
+  .slab p { margin: 18px 0 0; font-size: 16px; line-height: 1.6; color: var(--ink-soft); max-width: 54ch; }
+  .slab .meta { margin-top: 20px; }
+  .slab img { width: 100%; height: 100%; max-height: 340px; object-fit: cover; display: block; filter: grayscale(1) contrast(1.1) brightness(1.02); }
+
+  /* ---------- quote ---------- */
+  .quote { padding-block: clamp(56px, 7vw, 96px); border-top: 3px solid var(--ink); }
+  .quote p { margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: clamp(26px, 4.4vw, 62px); line-height: 1.04; letter-spacing: -0.04em; max-width: 20ch; text-wrap: pretty; }
+  .quote .label { margin-top: 24px; }
+
+  /* ---------- studies ---------- */
+  .studies { background: var(--bone-2); padding-block: clamp(48px, 6vw, 80px); }
+  .studies-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: clamp(24px, 3.4vw, 44px); margin-top: 30px; }
+  .studies-grid article { border-top: 3px solid var(--ink); padding-top: 18px; }
+  .studies-grid h3 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.035em; margin: 12px 0 10px; }
+  .studies-grid p { margin: 0; font-size: 14px; line-height: 1.65; color: var(--ink-soft); }
+  .studies .note { margin-top: 34px; font-size: 13px; color: var(--ink-soft); max-width: 64ch; }
+
+  /* ---------- about ---------- */
+  .about { padding-block: clamp(52px, 6.4vw, 84px); }
+  .about-grid { display: grid; grid-template-columns: minmax(0, 0.6fr) minmax(0, 1fr); gap: clamp(26px, 4.4vw, 60px); }
+  .about h2 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(34px, 5.4vw, 76px); line-height: 0.9; letter-spacing: -0.045em; margin: 0; text-transform: uppercase; }
+  .about .lede { font-size: clamp(19px, 2vw, 26px); line-height: 1.38; font-weight: 500; margin: 0 0 20px; max-width: 34ch; }
+  .about p.body { margin: 0 0 18px; font-size: 16px; line-height: 1.72; color: var(--ink-soft); max-width: 66ch; }
+
+  /* ---------- CTA ---------- */
+  .cta { background: var(--ink); color: var(--bone-on-ink); padding-block: clamp(52px, 6.6vw, 92px); }
+  .cta h2 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(64px, 15vw, 240px); line-height: 0.8; letter-spacing: -0.055em; margin: 0 0 0 -0.05em; text-transform: uppercase; }
+  .cta p { margin: 30px 0 0; max-width: 54ch; font-size: 17px; line-height: 1.6; color: var(--soft-on-ink); }
+  .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+  .cta .btn-solid { background: var(--bone-on-ink); color: var(--ink); }
+  .cta .btn-solid:hover { background: oklch(0.72 0.13 252); color: var(--ink); }
+  .cta .btn-ghost { border-color: var(--bone-on-ink); color: var(--bone-on-ink); }
+  .cta .btn-ghost:hover { background: var(--bone-on-ink); color: var(--ink); }
+
+  footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 22px; border-top: 3px solid var(--ink); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+  footer nav { display: flex; gap: 24px; }
+  footer a { color: var(--ink-soft); }
+
+  @media (max-width: 900px) {
+    .edge { display: none; }
+    .shell { margin-left: 0; }
+    .hero-foot { grid-template-columns: minmax(0, 1fr); align-items: start; }
+    .fig-row { grid-template-columns: minmax(0, 1fr); }
+    .fig:nth-child(2), .fig:nth-child(3) { transform: none; }
+    .fig { margin-bottom: 28px; }
+    .slab-in, .slab:nth-of-type(even) .slab-in { grid-template-columns: minmax(0, 1fr); }
+    .slab:nth-of-type(even) .slab-copy { order: 0; }
+    .about-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="edge" aria-hidden="true"><span>Open to senior digital leadership roles &nbsp;&middot;&nbsp; North America</span></div>
+
+<div class="shell">
+
+<header class="nav gutter">
+  <div class="mark">Sarun Teeravechyan</div>
+  <nav aria-label="Main navigation">
+    <a href="#work">Work</a>
+    <a href="#studies">Studies</a>
+    <a href="#about">About</a>
+    <a href="/Joe_Teeravechyan_Resume.pdf">Curriculum Vitae</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero gutter" aria-label="Introduction">
+    <h1 class="display">
+      National
+      <span class="rule" aria-hidden="true"></span>
+      <span class="thin">Scale</span>
+    </h1>
+    <div class="hero-foot">
+      <p>I lead complex digital programs at national scale. Twenty years delivering high-visibility programs across North America.</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#work">Selected Work</a>
+        <a class="btn btn-ghost" href="/Joe_Teeravechyan_Resume.pdf">Download CV</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="figures" aria-label="Track record">
+    <div class="gutter">
+      <div class="label">Track record</div>
+      <div class="fig-row">
+        <div class="fig">
+          <div class="n">20+</div>
+          <div class="c">Years leading digital execution</div>
+        </div>
+        <div class="fig">
+          <div class="n">30+</div>
+          <div class="c">National-scale programs delivered</div>
+        </div>
+        <div class="fig">
+          <div class="n">10M+</div>
+          <div class="c">Users supported in live systems</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="gutter" aria-label="Selected work" style="padding-top: clamp(48px, 6vw, 80px);">
+    <div class="label" style="margin-bottom: 26px;">Selected work &middot; de-identified</div>
+
+    <a class="slab" href="/work/national-ticketless-promotion">
+      <div class="slab-in">
+        <div class="slab-copy">
+          <div class="no">01</div>
+          <h3>Scaling a National Digital Promotion with First-Time Ticketless Architecture</h3>
+          <p>Led the U.S. transition from physical to fully digital participation for a global QSR brand. Repeatable execution model adopted for future programs.</p>
+          <div class="label meta">QSR &middot; National launch</div>
+        </div>
+        <img src="../public/casestudy-1.webp" alt="">
+      </div>
+    </a>
+
+    <a class="slab" href="/work/realtime-digital-payouts">
+      <div class="slab-in">
+        <img src="../public/casestudy-2.webp" alt="">
+        <div class="slab-copy">
+          <div class="no">02</div>
+          <h3>Transforming Prize Fulfillment from Manual Checks to Real-Time Digital Payouts</h3>
+          <p>Replaced legacy check-based fulfillment with secure API-based payouts at national scale. Clean launch despite first-time implementation.</p>
+          <div class="label meta">Fintech integration &middot; National scale</div>
+        </div>
+      </div>
+    </a>
+
+    <a class="slab" href="/work/live-promotion-extreme-demand">
+      <div class="slab-in">
+        <div class="slab-copy">
+          <div class="no">03</div>
+          <h3>Scaling a Live Promotion Under Extreme Demand and Fraud Pressure</h3>
+          <p>Multi-fold over-forecast engagement absorbed in real time. Avoided code depletion and legal risk through live ingestion and active fraud mitigation.</p>
+          <div class="label meta">Live operations &middot; Real-time scaling</div>
+        </div>
+        <img src="../public/casestudy-3.webp" alt="">
+      </div>
+    </a>
+  </section>
+
+  <section class="quote gutter" aria-label="Insight">
+    <p>Execution at scale is defined by how effectively teams adapt when real-world demand exceeds expectations.</p>
+    <div class="label">Entry 03 &middot; Live promotion</div>
+  </section>
+
+  <section id="studies" class="studies" aria-label="Personal studies">
+    <div class="gutter">
+      <div class="label">Personal studies &middot; built on my own time</div>
+      <div class="studies-grid">
+        <article>
+          <div class="label">Python &middot; LLM &middot; Automation</div>
+          <h3>AI Automated Search Pipeline</h3>
+          <p>Automated data pipeline: web scraping, LLM-based scoring with feedback loops, Google Sheets integration, scheduled email digests.</p>
+        </article>
+        <article>
+          <div class="label">TypeScript &middot; NLP &middot; CLI</div>
+          <h3>AI-Powered Task Manager</h3>
+          <p>CLI task manager with natural language parsing, Obsidian vault integration, iCloud calendar sync, two-way checkbox reconciliation.</p>
+        </article>
+        <article>
+          <div class="label">Python &middot; OCR &middot; Pipeline</div>
+          <h3>Rental Tax Pipeline</h3>
+          <p>End-to-end document processing pipeline: PDF ingestion with OCR, vendor classification with cross-year learning, human-in-the-loop review, template-driven Excel output.</p>
+        </article>
+      </div>
+      <p class="note">These are personal builds, not client work. They keep me close to how the tools actually behave; the work I want to lead next is the organizational change around them.</p>
+    </div>
+  </section>
+
+  <section id="about" class="about gutter" aria-label="About">
+    <div class="about-grid">
+      <h2>About</h2>
+      <div>
+        <p class="lede">I&#39;m a digital leader focused on executing complex programs at scale.</p>
+        <p class="body">I&#39;ve led high-visibility national campaigns across North America, working across product, engineering, and operations to deliver under real-world constraints.</p>
+        <p class="body">I&#39;m now focused on the organizational side of AI: how systems should fit existing workflows, and how teams adapt as adoption lands.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" aria-label="Connect">
+    <div class="gutter">
+      <h2>Connect</h2>
+      <p>Open to senior roles and conversations around digital leadership, large-program execution, and how AI lands inside organizational delivery.</p>
+      <div class="cta-actions">
+        <a class="btn btn-solid" href="https://www.linkedin.com/in/sarun-teeravechyan/">LinkedIn</a>
+        <a class="btn btn-ghost" href="mailto:steerave@gmail.com">Email</a>
+        <a class="btn btn-ghost" href="/Joe_Teeravechyan_Resume.pdf">Download CV</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="gutter">
+  <span>&copy; 2026 Sarun Teeravechyan</span>
+  <nav aria-label="Elsewhere">
+    <a href="https://www.linkedin.com/in/sarun-teeravechyan/">LinkedIn</a>
+    <a href="https://github.com/steerave">GitHub</a>
+    <a href="mailto:steerave@gmail.com">Email</a>
+  </nav>
+</footer>
+
+</div>
+
+</body>
+</html>

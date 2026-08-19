@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction G — Schematic · joet.build</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sheet: oklch(0.295 0.045 245);
+    --sheet-2: oklch(0.245 0.040 245);
+    --line: oklch(0.545 0.050 242);
+    --line-faint: oklch(0.40 0.045 244);
+    --text: oklch(0.955 0.015 230);
+    --body: oklch(0.815 0.022 235);
+    --muted: oklch(0.695 0.028 238);
+    --amber: oklch(0.815 0.135 72);
+    --on-amber: oklch(0.22 0.04 72);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background:
+      repeating-linear-gradient(to right, oklch(0.40 0.045 244 / 0.30) 0 1px, transparent 1px 40px),
+      repeating-linear-gradient(to bottom, oklch(0.40 0.045 244 / 0.30) 0 1px, transparent 1px 40px),
+      var(--sheet);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: Barlow, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  a { color: var(--amber); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+
+  .skip { position: absolute; left: -9999px; top: 0; background: var(--amber); color: var(--on-amber); padding: 12px 20px; z-index: 60; }
+  .skip:focus { left: 0; }
+
+  /* drawing sheet frame */
+  .sheet {
+    border: 2px solid var(--line);
+    margin: clamp(12px, 2vw, 26px);
+    position: relative;
+  }
+  .sheet::before, .sheet::after {
+    content: '';
+    position: absolute;
+    width: 18px; height: 18px;
+    border: 2px solid var(--line);
+  }
+  .sheet::before { top: 8px; left: 8px; border-right: none; border-bottom: none; }
+  .sheet::after { bottom: 8px; right: 8px; border-left: none; border-top: none; }
+
+  .zone {
+    display: flex; justify-content: space-between; gap: 8px;
+    padding: 6px clamp(16px, 3vw, 40px);
+    border-bottom: 1px solid var(--line-faint);
+  }
+  .zone.bottom { border-bottom: none; border-top: 1px solid var(--line-faint); }
+  .zone span { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; letter-spacing: 0.2em; color: var(--muted); }
+
+  .cond {
+    font-family: 'Barlow Condensed', 'Helvetica Neue', Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  .tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted);
+  }
+
+  .gutter { padding-inline: clamp(18px, 3.6vw, 52px); }
+
+  /* ---------- nav ---------- */
+  .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 26px; padding-block: 16px; border-bottom: 1px solid var(--line); }
+  .nav .mark { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .nav nav { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 28px); }
+  .nav nav a { color: var(--body); font-family: 'Barlow Condensed', sans-serif; font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; }
+  .nav nav a:hover { color: var(--text); }
+  .nav .cvbtn { display: inline-flex; align-items: center; min-height: 40px; padding-inline: 16px; border: 1px solid var(--line); color: var(--text); }
+  .nav .cvbtn:hover { border-color: var(--amber); text-decoration: none; }
+
+  /* ---------- section head ---------- */
+  .sec { padding-block: clamp(40px, 5vw, 68px); border-bottom: 1px solid var(--line); }
+  .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; margin-bottom: 28px; }
+  .sec-head h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: clamp(24px, 3vw, 36px); letter-spacing: 0.03em; text-transform: uppercase; margin: 0; }
+  .sec-head .num { color: var(--amber); }
+  .sec-head .dash { flex-grow: 1; height: 1px; background: var(--line); }
+
+  /* ---------- hero ---------- */
+  .hero { padding-block: clamp(40px, 5.4vw, 76px); border-bottom: 1px solid var(--line); }
+  .hero .tag { margin-bottom: 18px; display: block; }
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: clamp(44px, 8vw, 116px);
+    line-height: 0.92;
+    letter-spacing: 0.005em;
+    text-transform: uppercase;
+    margin: 0;
+    max-width: 18ch;
+  }
+  .hero h1 .hi { color: var(--amber); }
+  .dimline { display: block; width: 100%; height: 26px; margin-top: 10px; }
+  .hero-foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, auto); gap: clamp(24px, 4vw, 52px); align-items: end; margin-top: 30px; }
+  .hero-foot p { margin: 0; font-size: clamp(16px, 1.4vw, 18px); line-height: 1.6; color: var(--body); max-width: 52ch; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding-inline: 22px; font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; transition: background-color 180ms cubic-bezier(0.22,1,0.36,1), border-color 180ms cubic-bezier(0.22,1,0.36,1); }
+  .btn-solid { background: var(--amber); color: var(--on-amber); }
+  .btn-solid:hover { background: oklch(0.87 0.13 72); text-decoration: none; }
+  .btn-ghost { border: 1px solid var(--line); color: var(--text); }
+  .btn-ghost:hover { border-color: var(--amber); text-decoration: none; }
+
+  /* ---------- spec table ---------- */
+  table { width: 100%; border-collapse: collapse; }
+  caption { text-align: left; }
+  th, td { text-align: left; padding: 14px 16px; border: 1px solid var(--line); vertical-align: baseline; }
+  thead th { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); background: var(--sheet-2); }
+  tbody td { font-size: 15px; color: var(--body); }
+  tbody td.val { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(28px, 3.4vw, 46px); font-weight: 700; letter-spacing: 0.01em; color: var(--text); padding-block: 10px; }
+  tbody tr:last-child td.val { color: var(--amber); }
+  tbody td.ref { font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.18em; color: var(--muted); white-space: nowrap; }
+
+  /* ---------- assemblies ---------- */
+  .asm { border: 1px solid var(--line); background: var(--sheet-2); margin-bottom: 16px; display: block; color: inherit; transition: border-color 220ms cubic-bezier(0.22,1,0.36,1); }
+  .asm:hover { border-color: var(--amber); text-decoration: none; }
+  .asm-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding: 12px 18px; border-bottom: 1px solid var(--line); }
+  .balloon {
+    display: inline-grid; place-items: center;
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 2px solid var(--amber); color: var(--amber);
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 16px;
+    flex-shrink: 0;
+  }
+  .asm-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: clamp(20px, 3vw, 40px); padding: clamp(18px, 2.4vw, 26px); align-items: center; }
+  .asm h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: clamp(20px, 2.3vw, 30px); line-height: 1.1; letter-spacing: 0.01em; text-transform: uppercase; margin: 0; }
+  .asm p { margin: 12px 0 0; font-size: 15px; line-height: 1.65; color: var(--body); max-width: 58ch; }
+  .asm .flow { width: 100%; height: auto; display: block; }
+
+  /* ---------- parts list ---------- */
+  .parts td.name { font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: var(--text); }
+
+  /* ---------- about ---------- */
+  .about-grid { display: grid; grid-template-columns: minmax(0, 0.55fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); }
+  .about .lede { font-size: clamp(19px, 1.9vw, 24px); line-height: 1.45; font-weight: 500; margin: 0 0 20px; max-width: 34ch; }
+  .about p.body { margin: 0 0 18px; font-size: 16px; line-height: 1.72; color: var(--body); max-width: 66ch; }
+
+  /* ---------- title block ---------- */
+  .titleblock { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  .titleblock > div { border-right: 1px solid var(--line); padding: 16px clamp(16px, 2.4vw, 26px); }
+  .titleblock > div:last-child { border-right: none; }
+  .titleblock .k { display: block; margin-bottom: 6px; }
+  .titleblock .v { font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: var(--text); }
+  .titleblock .wide { grid-column: span 2; }
+
+  .cta { padding-block: clamp(44px, 5.4vw, 76px); border-bottom: 1px solid var(--line); }
+  .cta h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: clamp(38px, 6vw, 84px); line-height: 0.94; letter-spacing: 0.01em; text-transform: uppercase; margin: 0; }
+  .cta p { margin: 22px 0 0; max-width: 56ch; font-size: 17px; line-height: 1.62; color: var(--body); }
+  .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+
+  @media (max-width: 900px) {
+    .hero-foot { grid-template-columns: minmax(0, 1fr); align-items: start; }
+    .asm-body { grid-template-columns: minmax(0, 1fr); }
+    .about-grid { grid-template-columns: minmax(0, 1fr); }
+    .zone { display: none; }
+    thead { position: absolute; left: -9999px; }
+    tbody td { display: block; border-bottom: none; }
+    tbody tr { display: block; border-bottom: 1px solid var(--line); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="sheet">
+
+  <div class="zone" aria-hidden="true">
+    <span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span>
+  </div>
+
+  <header class="nav gutter">
+    <div class="mark">Sarun Teeravechyan</div>
+    <nav aria-label="Main navigation">
+      <a href="#work">Work</a>
+      <a href="#studies">Studies</a>
+      <a href="#about">About</a>
+      <a class="cvbtn" href="/Joe_Teeravechyan_Resume.pdf">Curriculum Vitae</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <section class="hero gutter" aria-label="Introduction">
+      <span class="tag">Sheet 01 &middot; General arrangement &middot; Open to senior digital leadership roles</span>
+      <h1>I lead complex digital programs at <span class="hi">national scale</span></h1>
+      <svg class="dimline" viewBox="0 0 1000 26" preserveAspectRatio="none" role="img" aria-label="Dimension line spanning the full width, annotated twenty years.">
+        <g stroke="oklch(0.545 0.050 242)" stroke-width="1.5">
+          <line x1="2" y1="4" x2="2" y2="22"/>
+          <line x1="998" y1="4" x2="998" y2="22"/>
+          <line x1="2" y1="13" x2="430" y2="13"/>
+          <line x1="570" y1="13" x2="998" y2="13"/>
+          <path d="M2 13 L 14 8 L 14 18 Z" fill="oklch(0.545 0.050 242)" stroke="none"/>
+          <path d="M998 13 L 986 8 L 986 18 Z" fill="oklch(0.545 0.050 242)" stroke="none"/>
+        </g>
+        <text x="500" y="18" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="15" letter-spacing="3" fill="oklch(0.815 0.135 72)">20 YEARS</text>
+      </svg>
+      <div class="hero-foot">
+        <p>Senior Director of Digital Delivery. Twenty years delivering high-visibility programs across North America, coordinating product, engineering and operations end to end.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#work">View Selected Work</a>
+          <a class="btn btn-ghost" href="/Joe_Teeravechyan_Resume.pdf">Download CV</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec gutter" aria-label="Track record">
+      <div class="sec-head">
+        <h2><span class="num">01</span> &nbsp; Specification</h2>
+        <span class="dash" aria-hidden="true"></span>
+        <span class="tag">Measured, not estimated</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th scope="col">Ref</th><th scope="col">Quantity</th><th scope="col">Value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="ref">SPEC-01</td><td>Years leading digital execution</td><td class="val">20+</td></tr>
+          <tr><td class="ref">SPEC-02</td><td>National-scale programs delivered</td><td class="val">30+</td></tr>
+          <tr><td class="ref">SPEC-03</td><td>Users supported in live systems</td><td class="val">10M+</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="work" class="sec gutter" aria-label="Selected work">
+      <div class="sec-head">
+        <h2><span class="num">02</span> &nbsp; Assemblies</h2>
+        <span class="dash" aria-hidden="true"></span>
+        <span class="tag">Three entries &middot; de-identified</span>
+      </div>
+
+      <a class="asm" href="/work/national-ticketless-promotion">
+        <div class="asm-head">
+          <span class="balloon" aria-hidden="true">1</span>
+          <span class="tag">QSR &middot; National launch &middot; ASM-001</span>
+        </div>
+        <div class="asm-body">
+          <div>
+            <h3>Scaling a National Digital Promotion with First-Time Ticketless Architecture</h3>
+            <p>Led the U.S. transition from physical to fully digital participation for a global QSR brand. Repeatable execution model adopted for future programs.</p>
+          </div>
+          <svg class="flow" viewBox="0 0 300 120" role="img" aria-label="Flow diagram: product, engineering, QA and operations converge on a single delivery framework.">
+            <g fill="none" stroke="oklch(0.545 0.050 242)" stroke-width="1.5">
+              <rect x="2" y="6" width="86" height="24"/><rect x="2" y="36" width="86" height="24"/>
+              <rect x="2" y="66" width="86" height="24"/><rect x="2" y="96" width="86" height="22"/>
+              <path d="M88 18 H 140 M88 48 H 140 M88 78 H 140 M88 107 H 140"/>
+              <path d="M140 18 V 107"/>
+              <path d="M140 62 H 178"/>
+              <rect x="180" y="46" width="118" height="32" stroke="oklch(0.815 0.135 72)"/>
+            </g>
+            <g font-family="Barlow Condensed, sans-serif" font-size="10" letter-spacing="0.6" fill="oklch(0.815 0.022 235)">
+              <text x="10" y="22">PRODUCT</text><text x="10" y="52">ENGINEERING</text>
+              <text x="10" y="82">QA</text><text x="10" y="111">OPERATIONS</text>
+              <text x="190" y="66" fill="oklch(0.815 0.135 72)">DELIVERY FRAMEWORK</text>
+            </g>
+          </svg>
+        </div>
+      </a>
+
+      <a class="asm" href="/work/realtime-digital-payouts">
+        <div class="asm-head">
+          <span class="balloon" aria-hidden="true">2</span>
+          <span class="tag">Fintech integration &middot; National scale &middot; ASM-002</span>
+        </div>
+        <div class="asm-body">
+          <div>
+            <h3>Transforming Prize Fulfillment from Manual Checks to Real-Time Digital Payouts</h3>
+            <p>Replaced legacy check-based fulfillment with secure API-based payouts at national scale. No partner sandbox was available, so validation ran through controlled, low-risk production checks.</p>
+          </div>
+          <svg class="flow" viewBox="0 0 300 120" role="img" aria-label="Flow diagram: manual check fulfillment replaced by a guarded API path with monitoring and fail-safe.">
+            <g fill="none" stroke="oklch(0.545 0.050 242)" stroke-width="1.5">
+              <rect x="2" y="16" width="80" height="26" stroke-dasharray="5 4"/>
+              <path d="M42 42 V 62"/>
+              <rect x="2" y="62" width="80" height="26"/>
+              <path d="M82 75 H 118"/>
+              <rect x="120" y="60" width="60" height="30" stroke="oklch(0.815 0.135 72)"/>
+              <path d="M180 75 H 216"/>
+              <rect x="218" y="60" width="80" height="30"/>
+              <path d="M258 60 V 40 H 150 V 60" stroke-dasharray="4 4"/>
+            </g>
+            <g font-family="Barlow Condensed, sans-serif" font-size="10" letter-spacing="0.6" fill="oklch(0.815 0.022 235)">
+              <text x="10" y="33">CHECKS (LEGACY)</text>
+              <text x="10" y="79">PAYOUT REQUEST</text>
+              <text x="126" y="79" fill="oklch(0.815 0.135 72)">GUARDRAILS</text>
+              <text x="226" y="79">PARTNER API</text>
+              <text x="152" y="34" fill="oklch(0.695 0.028 238)">MONITOR / FAIL-SAFE</text>
+            </g>
+          </svg>
+        </div>
+      </a>
+
+      <a class="asm" href="/work/live-promotion-extreme-demand">
+        <div class="asm-head">
+          <span class="balloon" aria-hidden="true">3</span>
+          <span class="tag">Live operations &middot; Real-time scaling &middot; ASM-003</span>
+        </div>
+        <div class="asm-body">
+          <div>
+            <h3>Scaling a Live Promotion Under Extreme Demand and Fraud Pressure</h3>
+            <p>Multi-fold over-forecast engagement absorbed in real time. Avoided code depletion and legal risk through live ingestion and active fraud mitigation.</p>
+          </div>
+          <svg class="flow" viewBox="0 0 300 120" role="img" aria-label="Flow diagram: demand exceeds forecast, triggering live code ingestion and a fraud screen before supply.">
+            <g fill="none" stroke="oklch(0.545 0.050 242)" stroke-width="1.5">
+              <path d="M4 100 C 50 96, 74 70, 104 34 C 122 12, 150 8, 180 10" stroke="oklch(0.815 0.135 72)" stroke-width="2"/>
+              <path d="M4 74 H 180" stroke-dasharray="6 4"/>
+              <path d="M182 10 H 210"/>
+              <rect x="212" y="0" width="86" height="26" stroke="oklch(0.815 0.135 72)"/>
+              <path d="M255 26 V 52"/>
+              <rect x="212" y="52" width="86" height="26"/>
+              <path d="M255 78 V 100 H 190"/>
+              <rect x="104" y="88" width="84" height="26"/>
+            </g>
+            <g font-family="Barlow Condensed, sans-serif" font-size="10" letter-spacing="0.6" fill="oklch(0.815 0.022 235)">
+              <text x="6" y="70" fill="oklch(0.695 0.028 238)">FORECAST</text>
+              <text x="218" y="17" fill="oklch(0.815 0.135 72)">LIVE INGESTION</text>
+              <text x="218" y="69">FRAUD SCREEN</text>
+              <text x="112" y="105">CODE SUPPLY</text>
+            </g>
+          </svg>
+        </div>
+      </a>
+    </section>
+
+    <section id="studies" class="sec gutter" aria-label="Personal studies">
+      <div class="sec-head">
+        <h2><span class="num">03</span> &nbsp; Parts list</h2>
+        <span class="dash" aria-hidden="true"></span>
+        <span class="tag">Personal builds &middot; own time</span>
+      </div>
+      <table class="parts">
+        <thead>
+          <tr><th scope="col">Item</th><th scope="col">Designation</th><th scope="col">Description</th><th scope="col">Stack</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="ref">P-01</td>
+            <td class="name">AI Automated Search Pipeline</td>
+            <td>Automated data pipeline: web scraping, LLM-based scoring with feedback loops, Google Sheets integration, scheduled email digests.</td>
+            <td class="ref">Python / LLM</td>
+          </tr>
+          <tr>
+            <td class="ref">P-02</td>
+            <td class="name">AI-Powered Task Manager</td>
+            <td>CLI task manager with natural language parsing, Obsidian vault integration, iCloud calendar sync, two-way checkbox reconciliation.</td>
+            <td class="ref">TypeScript / NLP</td>
+          </tr>
+          <tr>
+            <td class="ref">P-03</td>
+            <td class="name">Rental Tax Pipeline</td>
+            <td>End-to-end document processing pipeline: PDF ingestion with OCR, vendor classification with cross-year learning, human-in-the-loop review, template-driven Excel output.</td>
+            <td class="ref">Python / OCR</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="margin-top: 26px; font-size: 14px; color: var(--muted); max-width: 66ch;">These are personal builds, not client work. They keep me close to how the tools actually behave; the work I want to lead next is the organizational change around them.</p>
+    </section>
+
+    <section id="about" class="sec gutter about" aria-label="About">
+      <div class="sec-head">
+        <h2><span class="num">04</span> &nbsp; Notes</h2>
+        <span class="dash" aria-hidden="true"></span>
+      </div>
+      <div class="about-grid">
+        <p class="lede">I&#39;m a digital leader focused on executing complex programs at scale.</p>
+        <div>
+          <p class="body">I&#39;ve led high-visibility national campaigns across North America, working across product, engineering, and operations to deliver under real-world constraints.</p>
+          <p class="body">I&#39;m now focused on the organizational side of AI: how systems should fit existing workflows, and how teams adapt as adoption lands.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta gutter" aria-label="Connect">
+      <h2>Let&#39;s connect.</h2>
+      <p>Open to senior roles and conversations around digital leadership, large-program execution, and how AI lands inside organizational delivery.</p>
+      <div class="cta-actions">
+        <a class="btn btn-solid" href="https://www.linkedin.com/in/sarun-teeravechyan/">LinkedIn</a>
+        <a class="btn btn-ghost" href="mailto:steerave@gmail.com">Email</a>
+        <a class="btn btn-ghost" href="/Joe_Teeravechyan_Resume.pdf">Download CV</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="titleblock" aria-label="Title block">
+    <div class="wide">
+      <span class="tag k">Drawn by</span>
+      <span class="v">Sarun (Joe) Teeravechyan</span>
+    </div>
+    <div>
+      <span class="tag k">Title</span>
+      <span class="v">Senior Director, Digital Delivery</span>
+    </div>
+    <div>
+      <span class="tag k">Region</span>
+      <span class="v">North America</span>
+    </div>
+    <div>
+      <span class="tag k">Contact</span>
+      <span class="v"><a href="mailto:steerave@gmail.com">Email</a> &middot; <a href="https://www.linkedin.com/in/sarun-teeravechyan/">LinkedIn</a> &middot; <a href="https://github.com/steerave">GitHub</a></span>
+    </div>
+  </footer>
+
+  <div class="zone bottom" aria-hidden="true">
+    <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction D — Ledger · joet.build</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: oklch(0.965 0.008 85);
+    --ink: oklch(0.18 0.012 265);
+    --mid: oklch(0.42 0.012 265);
+    --rule: oklch(0.80 0.012 265);
+    --accent: oklch(0.53 0.19 30);
+    --paper-on-ink: oklch(0.95 0.008 85);
+    --mid-on-ink: oklch(0.74 0.010 265);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Archivo, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--ink);
+    color: var(--paper-on-ink);
+    padding: 12px 20px;
+    z-index: 50;
+  }
+  .skip:focus { left: 0; }
+
+  .display {
+    font-family: 'Archivo Black', Archivo, sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    line-height: 0.88;
+    margin: 0;
+  }
+
+  .gutter { padding-inline: clamp(20px, 4.4vw, 64px); }
+
+  /* index label: tracked-out Archivo, deliberately NOT monospace */
+  .idx {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+
+  /* ---------- masthead ---------- */
+  .masthead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px 32px;
+    padding-block: 18px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .wordmark {
+    font-family: 'Archivo Black', Archivo, sans-serif;
+    font-size: 17px;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+  .masthead nav { display: flex; gap: clamp(18px, 3vw, 40px); }
+  .masthead nav a {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .masthead nav a.cv { color: var(--accent); }
+
+  /* ---------- status band ---------- */
+  .status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    padding-block: 11px;
+    background: var(--accent);
+    color: oklch(0.98 0.01 85);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .status .sep { opacity: 0.55; }
+  .status .right { margin-left: auto; opacity: 0.85; }
+
+  /* ---------- hero ---------- */
+  .hero { padding-block: clamp(56px, 8vw, 104px) clamp(48px, 6vw, 76px); }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(240px, 1fr);
+    gap: clamp(32px, 5vw, 64px);
+    align-items: end;
+  }
+  h1.display { font-size: clamp(46px, 8.6vw, 124px); }
+  h1.display .hi { color: var(--accent); }
+
+  .hero-meta { display: flex; flex-direction: column; gap: 18px; padding-bottom: 8px; }
+  .hero-meta .bar { height: 3px; background: var(--ink); }
+  .hero-meta p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--mid); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 50px;
+    padding-inline: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn-solid { background: var(--ink); color: var(--paper-on-ink); }
+  .btn-solid:hover { background: var(--accent); color: oklch(0.98 0.01 85); text-decoration: none; }
+  .btn-ghost { border: 2px solid var(--ink); color: var(--ink); }
+  .btn-ghost:hover { background: var(--ink); color: var(--paper-on-ink); text-decoration: none; }
+
+  /* ---------- ledger stats ---------- */
+  .ledger {
+    border-block: 2px solid var(--ink);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ledger > div { padding: clamp(28px, 3.4vw, 44px) clamp(20px, 3.2vw, 48px); }
+  .ledger > div + div { border-left: 1px solid var(--ink); }
+  .ledger .figure {
+    font-family: 'Archivo Black', Archivo, sans-serif;
+    font-size: clamp(52px, 6.6vw, 96px);
+    line-height: 0.82;
+    letter-spacing: -0.05em;
+    margin-block: 14px 16px;
+  }
+  .ledger .figure.hi { color: var(--accent); }
+  .ledger .caption { font-size: 14px; line-height: 1.45; color: var(--mid); max-width: 22ch; }
+
+  /* ---------- section head ---------- */
+  .sec-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid currentColor;
+  }
+  .sec-head h2 { font-size: clamp(28px, 3.6vw, 44px); }
+
+  /* ---------- work table ---------- */
+  .work { padding-block: clamp(56px, 7vw, 88px) clamp(20px, 3vw, 32px); }
+  .entry {
+    display: grid;
+    grid-template-columns: 68px 120px minmax(0, 1fr) 220px 44px;
+    gap: clamp(16px, 2.4vw, 34px);
+    align-items: start;
+    padding-block: clamp(24px, 3vw, 36px);
+    border-bottom: 1px solid var(--rule);
+    color: inherit;
+    transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .entry:last-of-type { border-bottom: 2px solid var(--ink); }
+  .entry:hover { background: oklch(0.935 0.012 85); text-decoration: none; }
+  .entry:hover .arrow { color: var(--accent); transform: translateX(6px); }
+  .entry .no { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; color: var(--accent); padding-top: 6px; }
+  .entry .thumb {
+    width: 120px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 1px solid var(--ink);
+    filter: grayscale(1) contrast(1.08);
+  }
+  .entry h3 { margin: 0; font-family: 'Archivo Black', Archivo, sans-serif; font-size: clamp(20px, 2.1vw, 29px); line-height: 1.06; letter-spacing: -0.03em; text-transform: none; }
+  .entry p { margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: var(--mid); max-width: 58ch; }
+  .entry .sector { font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mid); line-height: 1.9; padding-top: 4px; }
+  .entry .arrow {
+    font-family: 'Archivo Black', Archivo, sans-serif;
+    font-size: 26px;
+    text-align: right;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* ---------- quote ---------- */
+  .quote { padding-block: clamp(48px, 6vw, 80px) clamp(56px, 7vw, 92px); }
+  .quote blockquote {
+    margin: 0;
+    border-top: 3px solid var(--accent);
+    padding-top: 26px;
+    max-width: 24ch;
+    min-width: min(100%, 900px);
+  }
+  .quote p {
+    margin: 0;
+    font-family: 'Archivo Black', Archivo, sans-serif;
+    font-size: clamp(26px, 3.6vw, 46px);
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    text-wrap: pretty;
+  }
+  .quote cite { display: block; margin-top: 20px; font-style: normal; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mid); }
+
+  /* ---------- inverted studies band ---------- */
+  .studies { background: var(--ink); color: var(--paper-on-ink); padding-block: clamp(52px, 6.4vw, 84px); }
+  .studies .sec-head { border-color: oklch(0.48 0.012 265); }
+  .studies .sec-head .idx { color: var(--mid-on-ink); }
+  .studies-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: clamp(28px, 4vw, 52px); margin-top: 38px; }
+  .studies-grid h3 { margin: 0 0 10px; font-family: 'Archivo Black', Archivo, sans-serif; font-size: 22px; letter-spacing: -0.03em; }
+  .studies-grid .tag { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: oklch(0.72 0.15 35); margin-bottom: 12px; }
+  .studies-grid p { margin: 0; font-size: 14px; line-height: 1.65; color: var(--mid-on-ink); }
+  .studies .note { margin-top: 40px; font-size: 13px; color: var(--mid-on-ink); max-width: 62ch; }
+
+  /* ---------- about ---------- */
+  .about { padding-block: clamp(56px, 7vw, 88px); border-bottom: 2px solid var(--ink); }
+  .about-grid { display: grid; grid-template-columns: minmax(160px, 260px) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); }
+  .about h2 { font-size: clamp(28px, 3.6vw, 44px); line-height: 0.95; }
+  .about .lede { font-size: clamp(19px, 1.9vw, 25px); line-height: 1.4; font-weight: 600; letter-spacing: -0.015em; margin: 0 0 20px; max-width: 34ch; }
+  .about p.body { margin: 0 0 18px; font-size: 16px; line-height: 1.7; color: var(--mid); max-width: 68ch; }
+
+  /* ---------- CTA ---------- */
+  .cta { padding-block: clamp(60px, 7.5vw, 96px); }
+  .cta h2 { font-size: clamp(52px, 9vw, 116px); color: var(--accent); }
+  .cta p { margin: 26px 0 0; max-width: 58ch; font-size: 17px; line-height: 1.6; color: var(--mid); }
+  .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+
+  /* ---------- footer ---------- */
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding-block: 20px;
+    border-top: 2px solid var(--ink);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+  footer nav { display: flex; gap: 26px; }
+  footer a { color: var(--mid); }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: minmax(0, 1fr); align-items: start; }
+    .ledger { grid-template-columns: minmax(0, 1fr); }
+    .ledger > div + div { border-left: none; border-top: 1px solid var(--ink); }
+    .entry { grid-template-columns: 44px minmax(0, 1fr); }
+    .entry .thumb, .entry .sector, .entry .arrow { display: none; }
+    .about-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    .entry:hover .arrow { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead gutter">
+  <div class="wordmark">Sarun Teeravechyan</div>
+  <nav aria-label="Main navigation">
+    <a href="#work">Work</a>
+    <a href="#studies">Studies</a>
+    <a href="#about">About</a>
+    <a class="cv" href="/Joe_Teeravechyan_Resume.pdf">Curriculum Vitae</a>
+  </nav>
+</header>
+
+<div class="status gutter">
+  <span>Status</span>
+  <span class="sep" aria-hidden="true">/</span>
+  <span>Open to senior digital leadership roles</span>
+  <span class="right">North America</span>
+</div>
+
+<main id="main">
+
+  <section class="hero gutter" aria-label="Introduction">
+    <div class="hero-grid">
+      <h1 class="display">I lead complex digital programs at <span class="hi">national scale</span></h1>
+      <div class="hero-meta">
+        <div class="bar" aria-hidden="true"></div>
+        <p>Senior Director of Digital Delivery. Twenty years delivering high-visibility programs across North America.</p>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <a class="btn btn-solid" href="#work"><span>View Selected Work</span><span aria-hidden="true">&#8594;</span></a>
+          <a class="btn btn-ghost" href="/Joe_Teeravechyan_Resume.pdf"><span>Download CV</span><span aria-hidden="true">&#8595;</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ledger" aria-label="Track record">
+    <div>
+      <div class="idx">Entry 01</div>
+      <div class="figure">20+</div>
+      <div class="caption">Years leading digital execution</div>
+    </div>
+    <div>
+      <div class="idx">Entry 02</div>
+      <div class="figure">30+</div>
+      <div class="caption">National-scale programs delivered</div>
+    </div>
+    <div>
+      <div class="idx">Entry 03</div>
+      <div class="figure hi">10M+</div>
+      <div class="caption">Users supported in live systems</div>
+    </div>
+  </section>
+
+  <section id="work" class="work gutter" aria-label="Selected work">
+    <div class="sec-head">
+      <h2 class="display">Selected Work</h2>
+      <div class="idx">Three entries &middot; de-identified</div>
+    </div>
+  </section>
+
+  <div class="gutter" style="padding-bottom: clamp(20px, 3vw, 32px);">
+
+    <a class="entry" href="/work/national-ticketless-promotion">
+      <div class="no">001</div>
+      <img class="thumb" src="../public/casestudy-1.webp" alt="">
+      <div>
+        <h3>Scaling a National Digital Promotion with First-Time Ticketless Architecture</h3>
+        <p>Led the U.S. transition from physical to fully digital participation for a global QSR brand. Repeatable execution model adopted for future programs.</p>
+      </div>
+      <div class="sector">QSR<br>National launch</div>
+      <div class="arrow" aria-hidden="true">&#8594;</div>
+    </a>
+
+    <a class="entry" href="/work/realtime-digital-payouts">
+      <div class="no">002</div>
+      <img class="thumb" src="../public/casestudy-2.webp" alt="">
+      <div>
+        <h3>Transforming Prize Fulfillment from Manual Checks to Real-Time Digital Payouts</h3>
+        <p>Replaced legacy check-based fulfillment with secure API-based payouts at national scale. Clean launch despite first-time implementation.</p>
+      </div>
+      <div class="sector">Fintech integration<br>National scale</div>
+      <div class="arrow" aria-hidden="true">&#8594;</div>
+    </a>
+
+    <a class="entry" href="/work/live-promotion-extreme-demand">
+      <div class="no">003</div>
+      <img class="thumb" src="../public/casestudy-3.webp" alt="">
+      <div>
+        <h3>Scaling a Live Promotion Under Extreme Demand and Fraud Pressure</h3>
+        <p>Multi-fold over-forecast engagement absorbed in real time. Avoided code depletion and legal risk through live ingestion and active fraud mitigation.</p>
+      </div>
+      <div class="sector">Live operations<br>Real-time scaling</div>
+      <div class="arrow" aria-hidden="true">&#8594;</div>
+    </a>
+
+  </div>
+
+  <section class="quote gutter" aria-label="Insight">
+    <blockquote>
+      <p>&#8220;Execution at scale is driven not by individual components, but by how effectively the system is coordinated end-to-end.&#8221;</p>
+      <cite>Entry 001 &middot; National ticketless launch</cite>
+    </blockquote>
+  </section>
+
+  <section id="studies" class="studies" aria-label="Personal studies">
+    <div class="gutter">
+      <div class="sec-head">
+        <h2 class="display">Personal Studies</h2>
+        <div class="idx">Built on my own time</div>
+      </div>
+      <div class="studies-grid">
+        <article>
+          <div class="tag">Python &middot; LLM &middot; Automation</div>
+          <h3>AI Automated Search Pipeline</h3>
+          <p>Automated data pipeline: web scraping, LLM-based scoring with feedback loops, Google Sheets integration, scheduled email digests.</p>
+        </article>
+        <article>
+          <div class="tag">TypeScript &middot; NLP &middot; CLI</div>
+          <h3>AI-Powered Task Manager</h3>
+          <p>CLI task manager with natural language parsing, Obsidian vault integration, iCloud calendar sync, two-way checkbox reconciliation.</p>
+        </article>
+        <article>
+          <div class="tag">Python &middot; OCR &middot; Pipeline</div>
+          <h3>Rental Tax Pipeline</h3>
+          <p>End-to-end document processing pipeline: PDF ingestion with OCR, vendor classification with cross-year learning, human-in-the-loop review, template-driven Excel output.</p>
+        </article>
+      </div>
+      <p class="note">These are personal builds, not client work. They keep me close to how the tools actually behave; the work I want to lead next is the organizational change around them.</p>
+    </div>
+  </section>
+
+  <section id="about" class="about gutter" aria-label="About">
+    <div class="about-grid">
+      <h2 class="display">About</h2>
+      <div>
+        <p class="lede">I&#39;m a digital leader focused on executing complex programs at scale.</p>
+        <p class="body">I&#39;ve led high-visibility national campaigns across North America, working across product, engineering, and operations to deliver under real-world constraints.</p>
+        <p class="body">I&#39;m now focused on the organizational side of AI: how systems should fit existing workflows, and how teams adapt as adoption lands.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta gutter" aria-label="Connect">
+    <h2 class="display">Let&#39;s<br>connect.</h2>
+    <p>Open to senior roles and conversations around digital leadership, large-program execution, and how AI lands inside organizational delivery.</p>
+    <div class="cta-actions">
+      <a class="btn btn-solid" href="https://www.linkedin.com/in/sarun-teeravechyan/">LinkedIn</a>
+      <a class="btn btn-ghost" href="mailto:steerave@gmail.com">Email</a>
+      <a class="btn btn-ghost" href="/Joe_Teeravechyan_Resume.pdf">Download CV</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="gutter">
+  <span>&copy; 2026 Sarun Teeravechyan</span>
+  <nav aria-label="Elsewhere">
+    <a href="https://www.linkedin.com/in/sarun-teeravechyan/">LinkedIn</a>
+    <a href="https://github.com/steerave">GitHub</a>
+    <a href="mailto:steerave@gmail.com">Email</a>
+  </nav>
+</footer>
+
+</body>
+</html>

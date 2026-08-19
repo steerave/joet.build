@@ -1,8 +1,9 @@
 # WORKING_NOTES.md — Sarun (Joe) Teeravechyan Portfolio Site
 
 ## Current Status
-> **v3.0 built locally (2026-04-30)** — pending deploy and PDF upload.
-> Previous: v2.0 deployed at [joet.build](https://www.joet.build), tagged `v2.0`.
+> **v3.0.1 shipped.** Site live at [joet.build](https://www.joet.build).
+> **v4 direction exploration open (2026-08-19)** — four bold probes built in `mockups/`, awaiting a pick.
+> No production code has changed. Nothing in `app/` or `components/` was touched.
 
 ---
 
@@ -83,6 +84,16 @@ Triggered by `$impeccable critique` finding multiple anti-pattern violations and
 
 ---
 
+## Next Steps (v4 exploration)
+
+1. **Pick a direction** from `mockups/index.html` (Ledger / Control Room / Marquee / Schematic), or ask for a hybrid.
+2. Once picked, rewrite `DESIGN_SYSTEM.md` for the new register before touching any component.
+3. Port the winner into `app/` and `components/`, one section at a time.
+4. Re-run `$impeccable audit` after the port; the probes are standalone HTML and have not been checked against the real Next.js build.
+5. Only three probes carry case study imagery decisions; Control Room and Schematic deliberately have none.
+
+---
+
 ## Next Steps (Post v3.0.1)
 
 1. Visual smoke test on phone + real-device browsers (still TODO — only desktop curl-verified).
@@ -112,6 +123,28 @@ Built all 9 sections; deployed; tagged `v1.0`.
 
 ### Session 3 — v2.0 Redesign (2026-04-10)
 Brainstormed v2 direction; wrote spec + plan in `docs/superpowers/`; implemented Dark Craft / Executive Blue; deployed; tagged `v2.0`.
+
+### Session 5 — v4 direction exploration (2026-08-19)
+User asked for bold, creative, non-traditional directions, reversing the v3 "quiet executive" call.
+Confirmed two things by interview: boldness comes from structure and scale, not saturated color; and which lanes to build.
+
+Created `PRODUCT.md` (required by `impeccable`, was missing) capturing register `brand`, audience, personality, anti-references, and the no-overclaim rule.
+
+Built four probes, each with the full real content and all three case studies:
+
+| File | Direction | Fonts | Palette |
+|---|---|---|---|
+| `mockups/04-ledger.html` | Ledger — Swiss brutalist archive | Archivo Black + Archivo | Warm paper, near-black ink, one vermilion |
+| `mockups/05-control-room.html` | Control Room — operational telemetry | Chivo + Chivo Mono | Dark slate, one amber |
+| `mockups/06-marquee.html` | Marquee — poster maximalism | Bricolage Grotesque + Work Sans | Bone, near-black ink, one steel blue |
+| `mockups/07-schematic.html` | Schematic — engineering drawing sheet | Barlow Condensed + Barlow | Cyanotype blue, one amber |
+
+`mockups/index.html` now groups probes into Round 1 (April) and Round 2 (August), each with an honest trade-off note.
+
+All four verified in a real browser at desktop width. Bugs found and fixed during verification:
+- Marquee ghost buttons inherited the accent link color instead of ink.
+- Schematic's `DELIVERY FRAMEWORK` SVG label overflowed its box; all 14 flow labels re-measured against their boxes via `getBBox()` and resized to fit.
+- Schematic's drafting grid was a repeating gradient painted across the whole ~4000px document, which stalled the renderer; now `background-attachment: fixed` so it only paints the viewport.
 
 ### Session 4 — v3.0 Redesign (2026-04-30)
 Ran `$impeccable critique` against v2; surfaced multiple AI-portfolio anti-patterns and WCAG failures. Built three tonal probes (`mockups/01-editorial.html`, `02-boardroom.html`, `03-quiet-executive.html`); user picked C (quiet executive) and 2A (Inter Tight + Inter). Refactored case studies to list + detail pattern; recolored entire palette per contrast and "no pure black/white" rule; removed all dev-cosplay elements; build passes.

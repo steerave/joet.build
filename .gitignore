@@ -34,3 +34,11 @@ components/comp_*.md
 # Coverage
 coverage/
 CLAUDE.md
+
+# Build info
+tsconfig.tsbuildinfo
+
+# Agent tooling
+.agents/
+skills-lock.json
+.claude/

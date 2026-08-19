@@ -17,6 +17,16 @@
   main { max-width: 720px; margin: 0 auto; }
   h1 { font-size: 32px; letter-spacing: -0.02em; margin-bottom: 8px; }
   .sub { color: #666; margin-bottom: 48px; font-size: 15px; }
+  .round {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #6E1A1F;
+    font-weight: 600;
+    margin: 56px 0 4px;
+  }
+  .round:first-of-type { margin-top: 0; }
+  .round-note { color: #666; font-size: 14px; margin: 0 0 24px; }
   .opt {
     border-top: 1px solid #ddd;
     padding: 28px 0;
@@ -37,20 +47,111 @@
   .opt h2 a { color: #1a1a1a; text-decoration: none; }
   .opt h2 a:hover { color: #6E1A1F; text-decoration: underline; }
   .opt p { margin: 0 0 12px; color: #4a4a4a; }
+  .opt p.trade { color: #6E1A1F; }
   .ref {
     font-size: 13px;
     color: #666;
   }
   .ref a { color: #6E1A1F; }
+  .shipped {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    background: #1a1a1a;
+    color: #f7f5f1;
+    padding: 3px 8px;
+    margin-left: 8px;
+    vertical-align: 3px;
+  }
 </style>
 </head>
 <body>
 <main>
   <h1>Tonal probes</h1>
   <p class="sub">
-    Three directions for joet.build, each rendered with your real content
-    (name, tagline, stats, one case study). Open each in a new tab and compare.
+    Directions for joet.build, each rendered with the real content
+    (name, tagline, stats, all three case studies, personal projects).
+    Open each in a new tab and compare.
   </p>
+
+  <div class="round">Round 2 &middot; August 2026 &middot; bold structure, calm color</div>
+  <p class="round-note">
+    Four bolder directions. The brief was to break out of the quiet minimal
+    register without going loud on color. Every direction here keeps WCAG AA
+    contrast, survives grayscale, and respects reduced motion.
+  </p>
+
+  <div class="opt">
+    <div class="label">Direction D</div>
+    <h2><a href="04-ledger.html" target="_blank">Ledger &rarr;</a></h2>
+    <p>
+      Swiss brutalist archive. Warm paper, near-black ink, one vermilion.
+      Archivo Black set enormous and uppercase, hairline rules everywhere,
+      selected work laid out as a ruled ledger table with entry numbers and
+      grayscale thumbnails. One inverted band for the personal projects.
+    </p>
+    <p class="trade">
+      Trade-off: the most conventional of the four. Bold, but a hiring manager
+      has seen a version of this before.
+    </p>
+    <p class="ref">Reference lane: Swiss records book, Massimo Vignelli, index cards.</p>
+  </div>
+
+  <div class="opt">
+    <div class="label">Direction E</div>
+    <h2><a href="05-control-room.html" target="_blank">Control Room &rarr;</a></h2>
+    <p>
+      Operational telemetry. Dark, amber signal, Chivo with monospace used only
+      for instrument labels. The hero carries a real forecast-vs-actual curve
+      from the live promotion. Stats are calibrated meters with tick scales,
+      not the big-number template. Case studies are run records with demand
+      sparklines and a readout column.
+    </p>
+    <p class="trade">
+      Trade-off: closest form-to-content match, but the darkest and the most
+      likely to read as an engineering tool rather than a leadership site.
+    </p>
+    <p class="ref">Reference lane: NOC wall display, flight ops, Bloomberg terminal restraint.</p>
+  </div>
+
+  <div class="opt">
+    <div class="label">Direction F</div>
+    <h2><a href="06-marquee.html" target="_blank">Marquee &rarr;</a></h2>
+    <p>
+      Poster maximalism in a calm palette. Bone ground, near-black ink, one
+      steel blue. Bricolage Grotesque at 210px, a fixed vertical marquee strip
+      pinned to the left edge, stats set as overlapping stepped numerals, case
+      studies as alternating full-bleed slabs. The CTA is a single word at
+      240px.
+    </p>
+    <p class="trade">
+      Trade-off: the most memorable and the highest risk. Reads as art-directed;
+      a conservative recruiter may read it as a designer's site.
+    </p>
+    <p class="ref">Reference lane: Swiss concert posters, Wim Crouwel, type-as-image.</p>
+  </div>
+
+  <div class="opt">
+    <div class="label">Direction G</div>
+    <h2><a href="07-schematic.html" target="_blank">Schematic &rarr;</a></h2>
+    <p>
+      The site as an engineering drawing sheet. Cyanotype blue, drafting grid,
+      zone letters down the border, Barlow Condensed throughout. The headline is
+      bracketed by a real dimension line reading 20 YEARS. Stats are a spec
+      table, case studies are numbered assemblies with callout balloons and flow
+      diagrams of how the teams were coordinated, projects are a parts list, and
+      the footer is a title block.
+    </p>
+    <p class="trade">
+      Trade-off: the most distinctive concept, and the one that needs the
+      diagrams to be genuinely accurate or it collapses into costume.
+    </p>
+    <p class="ref">Reference lane: ISO drawing sheets, cyanotype blueprints, Braun service manuals.</p>
+  </div>
+
+  <div class="round">Round 1 &middot; April 2026</div>
+  <p class="round-note">The v3.0 probes. Option C shipped.</p>
 
   <div class="opt">
     <div class="label">Option A</div>
@@ -82,7 +183,7 @@
   </div>
 
   <div class="opt">
-    <div class="label">Option C</div>
+    <div class="label">Option C<span class="shipped">Shipped v3.0</span></div>
     <h2><a href="03-quiet-executive.html" target="_blank">Quiet executive / Linear-style &rarr;</a></h2>
     <p>
       Closest to your current dark palette but with the developer cosplay

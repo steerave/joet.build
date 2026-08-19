@@ -5,6 +5,19 @@ Format follows [Keep a Changelog](https://keepachangelog.com).
 
 ---
 
+## [Unreleased]
+
+### Added
+- Four new design direction probes in `mockups/`, exploring a bolder register than the shipped v3 "quiet executive" look: Ledger (Swiss brutalist archive), Control Room (operational telemetry), Marquee (poster maximalism), and Schematic (engineering drawing sheet). Each is a standalone HTML page carrying the real site content, and each keeps WCAG AA contrast, survives grayscale, and respects reduced motion.
+- `PRODUCT.md` at the project root, recording the strategic context the design tooling reads: audience, purpose, brand personality, anti-references, design principles, and accessibility requirements.
+
+### Changed
+- `mockups/index.html` now groups the probes into Round 1 (April 2026) and Round 2 (August 2026), marks which option shipped, and states an honest trade-off for every new direction.
+
+Nothing in `app/` or `components/` changed. The live site is untouched.
+
+---
+
 ## [3.0.1] — 2026-04-30
 
 ### Changed
