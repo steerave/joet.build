@@ -2,7 +2,8 @@
 
 ## Current Status
 > **v3.0.1 shipped.** Site live at [joet.build](https://www.joet.build).
-> **v4 direction exploration open (2026-08-19)**: four bold probes built in `mockups/`, awaiting a pick.
+> **v4 direction chosen (2026-08-19): Marquee, Direction F.**
+> Open question: which of the four hero treatments in `mockups/06-marquee-hero-options.html` replaces the current two-word hero.
 > No production code has changed. Nothing in `app/` or `components/` was touched.
 
 ---
@@ -84,13 +85,14 @@ Triggered by `$impeccable critique` finding multiple anti-pattern violations and
 
 ---
 
-## Next Steps (v4 exploration)
+## Next Steps (v4, Marquee)
 
-1. **Pick a direction** from `mockups/index.html` (Ledger / Control Room / Marquee / Schematic), or ask for a hybrid.
-2. Once picked, rewrite `DESIGN_SYSTEM.md` for the new register before touching any component.
-3. Port the winner into `app/` and `components/`, one section at a time.
-4. Re-run `$impeccable audit` after the port; the probes are standalone HTML and have not been checked against the real Next.js build.
-5. Only three probes carry case study imagery decisions; Control Room and Schematic deliberately have none.
+1. **Pick a hero** from `mockups/06-marquee-hero-options.html` (F1 Lockup / F2 Diptych / F3 Band / F4 Statement). Everything else in Marquee is settled.
+2. Build the chosen hero into `mockups/06-marquee.html` so the whole page can be read as one piece.
+3. Rewrite `DESIGN_SYSTEM.md` for the Marquee register before touching any component. Fonts become Bricolage Grotesque + Work Sans; palette becomes bone / ink / one steel blue.
+4. Port into `app/` and `components/`, one section at a time. The scroll-reveal script in the probe is vanilla; the real site already has `components/ScrollReveal.tsx`, so reuse that rather than porting the script.
+5. Re-run `$impeccable audit` after the port. The probes are standalone HTML and have not been checked against the real Next.js build.
+6. Decide whether the case study diagrams replace `public/casestudy-*.webp` on the live detail pages too. They are 16:9, which matches the existing hero image slot.
 
 ---
 
@@ -163,3 +165,24 @@ All four verified in a real browser at desktop width. Bugs found and fixed durin
 - Marquee ghost buttons inherited the accent link color instead of ink.
 - Schematic's `DELIVERY FRAMEWORK` SVG label overflowed its box; all 14 flow labels re-measured against their boxes via `getBBox()` and resized to fit.
 - Schematic's drafting grid was a repeating gradient painted across the whole ~4000px document, which stalled the renderer; now `background-attachment: fixed` so it only paints the viewport.
+
+### Session 6 - Marquee chosen, four fixes (2026-08-19)
+
+User picked Direction F (Marquee) and raised four points. All four are done and verified in a browser.
+
+**1. Hero reads as low effort.** The two stacked words split by a bar was the weakest part. Built `mockups/06-marquee-hero-options.html` with four replacements, each at full width with the real copy:
+
+| Option | Move | Trade-off |
+|---|---|---|
+| F1 Lockup | Bar removed, words tightly stacked, `SCALE` outlined rather than filled, convergence schematic bleeding to the page edge | Still the least informative hero |
+| F2 Diptych | Hard full-bleed vertical split; whole sentence left, dark panel right carrying the inverted schematic and the three numbers as a spec column | Least poster-like |
+| F3 Band | One oversized line cropped evenly off both edges, over a moving credential band, schematic as a pale wash | The only animated element on the site, and it sits at the top |
+| F4 Statement | Two-word poster dropped; the sentence is the artwork, three numbers pulled up under a heavy rule | Quietest of the four |
+
+**2. Selected Work hover had no buffer.** Rows 1 and 3 put text flush against the hover band edge. `.slab` now carries `padding-inline` with a matching negative `margin-inline`, so the band extends 28px past the text on both sides while the content stays aligned with the rest of the page. Keyboard focus now paints the same band, which it did not before.
+
+**3. Motion added.** Sections and rows fade and rise on entering the viewport, staggered within each group. The hidden state lives behind `html.reveal-ready`, a class added by a head script only after it confirms the visitor has not asked for reduced motion and that `IntersectionObserver` exists. Verified both ways: hidden while waiting to reveal, opacity 1 when the class is absent. With reduced motion the class is never added, so nothing is ever hidden.
+
+**4. Accessibility.** Ran a real contrast pass, converting every OKLCH token to sRGB and computing WCAG ratios rather than asserting compliance. One failure found: the accent on the hover band at 4.04:1. Accent darkened to `oklch(0.48 0.16 252)`, now 4.77:1 there and 5.39:1 elsewhere; all nine pairs pass AA for normal text. Also fixed the availability strip, which was `aria-hidden` on desktop and `display: none` on mobile, so the line reached nobody using a screen reader. It is now exposed, and reflows to a horizontal bar on narrow screens instead of vanishing.
+
+Bugs found and fixed while verifying the hero options: F1 was cropping the diagram's convergence and LAUNCH node, so it now bleeds to the page edge instead; F3's headline was capped at 232px and therefore fit inside wide viewports rather than bleeding, and Chrome clamps overflowing centred text to the start edge, so it needed negative inline margins to crop evenly (now 118px each side, no sideways page scroll); F4 was scaling a 160px thumbnail mark up to 480px, so it now uses the full diagram.

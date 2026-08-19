@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marquee hero options — joet.build</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bone: oklch(0.935 0.012 92);
+    --bone-2: oklch(0.895 0.014 92);
+    --ink: oklch(0.175 0.015 275);
+    --ink-soft: oklch(0.40 0.014 275);
+    --bone-on-ink: oklch(0.93 0.012 92);
+    --soft-on-ink: oklch(0.755 0.012 275);
+    --accent: oklch(0.48 0.16 252);
+    --accent-on-ink: oklch(0.72 0.13 252);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--bone);
+    color: var(--ink);
+    font-family: 'Work Sans', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.62;
+    overflow-x: clip;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+  .gutter { padding-inline: clamp(20px, 4vw, 56px); }
+  .label { font-size: 11px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink-soft); }
+
+  /* ---------- comparison chrome (not part of the design) ---------- */
+  .sheet-head { padding: clamp(32px, 5vw, 60px) clamp(20px, 4vw, 56px) 8px; max-width: 78ch; }
+  .sheet-head h1 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(28px, 3.4vw, 42px); letter-spacing: -0.035em; margin: 0 0 12px; }
+  .sheet-head p { margin: 0 0 10px; color: var(--ink-soft); }
+
+  .opt-head {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 20px;
+    padding: 26px clamp(20px, 4vw, 56px) 18px;
+    border-top: 3px solid var(--ink);
+    background: var(--bone-2);
+  }
+  .opt-head h2 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.03em; margin: 0; }
+  .opt-head .tag { font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
+  .opt-note { padding: 0 clamp(20px, 4vw, 56px) 22px; background: var(--bone-2); }
+  .opt-note p { margin: 0 0 6px; max-width: 84ch; color: var(--ink-soft); font-size: 15px; }
+  .opt-note p.trade { color: var(--ink); }
+  .opt-note b { font-weight: 600; }
+
+  /* ---------- shared hero pieces ---------- */
+  .chip {
+    display: inline-flex; align-items: center; gap: 10px;
+    border: 2px solid var(--ink); padding: 7px 15px;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  }
+  .chip i { width: 8px; height: 8px; background: var(--accent); display: block; }
+
+  .btn { display: inline-flex; align-items: center; min-height: 52px; padding-inline: 26px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; transition: background-color 200ms cubic-bezier(0.16,1,0.3,1), color 200ms cubic-bezier(0.16,1,0.3,1); }
+  .btn-solid { background: var(--ink); color: var(--bone-on-ink); }
+  .btn-solid:hover { background: var(--accent); text-decoration: none; }
+  .btn-ghost { border: 2px solid var(--ink); color: var(--ink); }
+  .btn-ghost:hover { background: var(--ink); color: var(--bone-on-ink); text-decoration: none; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .display { font-family: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif; font-weight: 800; font-variation-settings: 'opsz' 96; letter-spacing: -0.045em; margin: 0; }
+
+  /* ================= F1 · LOCKUP ================= */
+  .f1 { padding-block: clamp(36px, 4.6vw, 64px) clamp(44px, 5.4vw, 76px); overflow: hidden; }
+  .f1-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); gap: clamp(24px, 3.4vw, 48px); align-items: center; }
+  .f1 .lock { line-height: 0.78; text-transform: uppercase; }
+  .f1 .lock .a { font-size: clamp(52px, 10.6vw, 158px); display: block; }
+  .f1 .lock .b { font-size: clamp(52px, 10.6vw, 158px); display: block; margin-left: 0.085em; color: var(--ink); }
+  @supports (-webkit-text-stroke: 2px currentColor) {
+    .f1 .lock .b { color: transparent; -webkit-text-stroke: clamp(2px, 0.3vw, 4px) var(--ink); }
+  }
+  .f1 p.tag { margin: clamp(22px, 2.4vw, 32px) 0 0; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.5; max-width: 42ch; color: var(--ink-soft); }
+  .f1 .actions { margin-top: 26px; }
+  /* bleeds to the page edge rather than cropping the diagram's payoff */
+  .f1 .plate { position: relative; margin-right: calc(-1 * clamp(20px, 4vw, 56px)); }
+  .f1 .plate img { display: block; width: 100%; max-width: none; height: auto; }
+  .f1 .plate figcaption { margin-top: 12px; }
+
+  /* ================= F2 · DIPTYCH ================= */
+  .f2 { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr); align-items: stretch; }
+  .f2 .left { padding: clamp(40px, 5vw, 72px) clamp(24px, 3vw, 48px) clamp(40px, 5vw, 72px) clamp(20px, 4vw, 56px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+  .f2 h3.display { font-size: clamp(34px, 4.4vw, 66px); line-height: 0.98; margin-top: 26px; }
+  .f2 h3 .hi { color: var(--accent); }
+  .f2 p.tag { margin: 26px 0 0; font-size: clamp(16px, 1.4vw, 18px); line-height: 1.55; max-width: 44ch; color: var(--ink-soft); }
+  .f2 .actions { margin-top: 28px; }
+  .f2 .right { background: var(--ink); color: var(--bone-on-ink); padding: clamp(32px, 4vw, 56px) clamp(20px, 4vw, 56px) clamp(32px, 4vw, 56px) clamp(24px, 3vw, 44px); display: flex; flex-direction: column; justify-content: center; gap: clamp(20px, 2.6vw, 34px); }
+  .f2 .right .label { color: var(--soft-on-ink); }
+  .f2 .right img { display: block; width: 100%; height: auto; }
+  .f2 .spec { display: flex; flex-direction: column; }
+  .f2 .spec div { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; padding-block: 13px; border-top: 1px solid oklch(0.34 0.016 275); }
+  .f2 .spec div:last-child { border-bottom: 1px solid oklch(0.34 0.016 275); }
+  .f2 .spec b { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(26px, 2.6vw, 40px); letter-spacing: -0.04em; line-height: 1; }
+  .f2 .spec span { font-size: 14px; color: var(--soft-on-ink); text-align: right; max-width: 22ch; }
+  .f2 .spec div:last-child b { color: var(--accent-on-ink); }
+
+  /* ================= F3 · BAND ================= */
+  .f3-top { overflow: hidden; padding-block: clamp(34px, 4.2vw, 58px) clamp(20px, 2.4vw, 32px); position: relative; }
+  .f3-top .wash { position: absolute; inset: auto 0 -6% auto; width: 46%; opacity: 0.09; pointer-events: none; }
+  .f3-top .wash img { display: block; width: 100%; height: auto; }
+  /* no upper cap: the line must always outrun the viewport, or the crop stops reading as deliberate */
+  /* the box is deliberately wider than the viewport so the centred line crops evenly
+     on both sides; .f3-top clips it, so the page never scrolls sideways */
+  .f3-top .oneline { position: relative; font-size: max(58px, 16vw); line-height: 0.82; text-transform: uppercase; white-space: nowrap; text-align: center; margin-inline: -14vw; }
+  .f3-top .chip { margin-bottom: clamp(18px, 2vw, 26px); }
+  .f3-band { background: var(--ink); color: var(--bone-on-ink); overflow: hidden; padding-block: 15px; border-block: 3px solid var(--ink); }
+  .f3-band .track { display: flex; width: max-content; gap: 0; animation: f3slide 34s linear infinite; }
+  .f3-band .track ul { display: flex; gap: clamp(28px, 4vw, 56px); margin: 0; padding: 0 clamp(14px, 2vw, 28px) 0 0; list-style: none; }
+  .f3-band li { font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap; }
+  .f3-band li.hi { color: var(--accent-on-ink); }
+  @keyframes f3slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .f3-foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, auto); gap: clamp(24px, 4vw, 56px); align-items: end; padding-block: clamp(28px, 3.4vw, 44px) clamp(40px, 5vw, 72px); }
+  .f3-foot p { margin: 0; font-size: clamp(16px, 1.5vw, 19px); line-height: 1.5; max-width: 46ch; color: var(--ink-soft); }
+
+  /* ================= F4 · STATEMENT ================= */
+  .f4 { padding-block: clamp(38px, 4.6vw, 64px) clamp(40px, 5vw, 72px); }
+  .f4 h3.display { font-size: clamp(36px, 5.6vw, 88px); line-height: 0.96; margin: clamp(20px, 2.4vw, 30px) 0 0; max-width: 17ch; }
+  .f4 h3 .hi { color: var(--accent); }
+  .f4 .rule { height: 3px; background: var(--ink); margin-top: clamp(28px, 3.2vw, 44px); }
+  .f4 .figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .f4 .figs div { padding: clamp(20px, 2.4vw, 30px) clamp(16px, 2vw, 26px) clamp(20px, 2.4vw, 30px) 0; }
+  .f4 .figs div + div { border-left: 1px solid var(--ink); padding-left: clamp(20px, 2.4vw, 32px); }
+  .f4 .figs b { display: block; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(34px, 4.4vw, 66px); line-height: 0.9; letter-spacing: -0.05em; }
+  .f4 .figs div:last-child b { color: var(--accent); }
+  .f4 .figs span { display: block; margin-top: 12px; font-size: 14px; line-height: 1.45; color: var(--ink-soft); max-width: 22ch; }
+  .f4 .base { border-top: 3px solid var(--ink); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr) minmax(240px, auto); gap: clamp(20px, 3vw, 44px); align-items: center; padding-top: clamp(22px, 2.6vw, 32px); }
+  .f4 .base p { margin: 0; font-size: 16px; line-height: 1.55; max-width: 40ch; color: var(--ink-soft); }
+  .f4 .base img { display: block; width: 100%; height: auto; }
+
+  @media (max-width: 1000px) {
+    .f1-grid { grid-template-columns: minmax(0, 1fr); }
+    .f1 .plate img { width: 100%; }
+    .f2 { grid-template-columns: minmax(0, 1fr); }
+    .f3-top .oneline { white-space: normal; text-align: left; font-size: clamp(46px, 12vw, 96px); margin-inline: 0; }
+    .f3-top .wash { display: none; }
+    .f3-foot { grid-template-columns: minmax(0, 1fr); align-items: start; }
+    .f4 .figs { grid-template-columns: minmax(0, 1fr); }
+    .f4 .figs div + div { border-left: none; border-top: 1px solid var(--ink); padding-left: 0; }
+    .f4 .base { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    .f3-band .track { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="sheet-head">
+  <h1>Marquee: four hero treatments</h1>
+  <p>The rest of the page stays exactly as approved. Only the top block changes. Each option below is the real hero at full width, using the real copy.</p>
+  <p>The current version, two stacked words split by a bar, is the thing being replaced.</p>
+</header>
+
+<!-- ============ F1 ============ -->
+<div class="opt-head">
+  <h2>Option F1 &middot; Lockup</h2>
+  <span class="tag">Closest to what you have</span>
+</div>
+<div class="opt-note">
+  <p>Keeps the two-word poster but cuts it as one designed lockup: the bar is gone, the words are tightly stacked, and <b>SCALE</b> is outlined rather than filled so the pair reads as a mark instead of two lines with a rule. The convergence schematic bleeds off the right edge at large scale.</p>
+  <p class="trade">Trade-off: still the least informative hero. A scanner sees two words before they see what you do.</p>
+</div>
+<section class="f1 gutter" aria-label="Option F1">
+  <div class="f1-grid">
+    <div>
+      <span class="chip"><i aria-hidden="true"></i>Open to senior digital leadership roles</span>
+      <h3 class="display lock" style="margin-top: clamp(22px, 2.4vw, 34px);">
+        <span class="a">National</span>
+        <span class="b">Scale</span>
+      </h3>
+      <p class="tag">I lead complex digital programs at national scale. Twenty years delivering high-visibility programs across North America.</p>
+      <div class="actions">
+        <a class="btn btn-solid" href="#work">Selected Work</a>
+        <a class="btn btn-ghost" href="/Joe_Teeravechyan_Resume.pdf">Download CV</a>
+      </div>
+    </div>
+    <figure class="plate" style="margin: 0;">
+      <img src="assets/diagrams/01-ticketless.svg" alt="Physical entry retired for digital entry, with product, engineering, QA and operations converging on a single national launch.">
+      <figcaption class="label">Selected work &middot; national ticketless launch</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ F2 ============ -->
+<div class="opt-head">
+  <h2>Option F2 &middot; Diptych</h2>
+  <span class="tag">Most information per screen</span>
+</div>
+<div class="opt-note">
+  <p>A hard vertical split, full bleed. The left half carries the whole sentence, so anyone landing here knows what you do in one read. The right half is a dark panel holding the schematic and your three numbers as a spec column. The split itself is the bold move.</p>
+  <p class="trade">Trade-off: the least poster-like of the four. It reads as a considered layout rather than a statement.</p>
+</div>
+<section class="f2" aria-label="Option F2">
+  <div class="left">
+    <span class="chip"><i aria-hidden="true"></i>Open to senior digital leadership roles</span>
+    <h3 class="display">I lead complex digital programs at <span class="hi">national scale</span>.</h3>
+    <p class="tag">Twenty years delivering high-visibility programs across North America, coordinating product, engineering and operations end to end.</p>
+    <div class="actions">
+      <a class="btn btn-solid" href="#work">Selected Work</a>
+      <a class="btn btn-ghost" href="/Joe_Teeravechyan_Resume.pdf">Download CV</a>
+    </div>
+  </div>
+  <div class="right">
+    <img src="assets/diagrams/01-ticketless-inverse.svg" alt="Physical entry retired for digital entry, with product, engineering, QA and operations converging on a single national launch.">
+    <div class="spec">
+      <div><b>20+</b><span>Years leading digital execution</span></div>
+      <div><b>30+</b><span>National-scale programs delivered</span></div>
+      <div><b>10M+</b><span>Users supported in live systems</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ F3 ============ -->
+<div class="opt-head">
+  <h2>Option F3 &middot; Band</h2>
+  <span class="tag">Loudest</span>
+</div>
+<div class="opt-note">
+  <p>One oversized line that runs off both edges, so the type reads as cropped artwork rather than a headline that happened to fit. Under it, a moving band carries the credentials, which is where the numbers now live. The schematic sits behind the type as a pale wash.</p>
+  <p class="trade">Trade-off: the moving band is the only animated element on the site, and motion near the top of a page is the first thing a cautious reader distrusts. It stops completely under reduced motion.</p>
+</div>
+<section aria-label="Option F3">
+  <div class="f3-top gutter">
+    <div class="wash" aria-hidden="true"><img src="assets/diagrams/03-demand.svg" alt=""></div>
+    <span class="chip"><i aria-hidden="true"></i>Open to senior digital leadership roles</span>
+    <h3 class="display oneline">National Scale</h3>
+  </div>
+  <div class="f3-band">
+    <div class="track">
+      <ul>
+        <li>20+ Years leading digital execution</li><li aria-hidden="true">&middot;</li>
+        <li>30+ National-scale programs</li><li aria-hidden="true">&middot;</li>
+        <li class="hi">10M+ Users supported in live systems</li><li aria-hidden="true">&middot;</li>
+        <li>North America</li><li aria-hidden="true">&middot;</li>
+      </ul>
+      <ul aria-hidden="true">
+        <li>20+ Years leading digital execution</li><li>&middot;</li>
+        <li>30+ National-scale programs</li><li>&middot;</li>
+        <li class="hi">10M+ Users supported in live systems</li><li>&middot;</li>
+        <li>North America</li><li>&middot;</li>
+      </ul>
+    </div>
+  </div>
+  <div class="f3-foot gutter">
+    <p>I lead complex digital programs at national scale. Twenty years delivering high-visibility programs across North America.</p>
+    <div class="actions">
+      <a class="btn btn-solid" href="#work">Selected Work</a>
+      <a class="btn btn-ghost" href="/Joe_Teeravechyan_Resume.pdf">Download CV</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ F4 ============ -->
+<div class="opt-head">
+  <h2>Option F4 &middot; Statement</h2>
+  <span class="tag">Most executive</span>
+</div>
+<div class="opt-note">
+  <p>Drops the two-word poster. The sentence is the artwork, set large enough to still hit hard, with the three numbers pulled straight up under it behind a heavy rule. A recruiter gets role, scale and proof without scrolling once.</p>
+  <p class="trade">Trade-off: the quietest of the four. It gains credibility and loses some of the poster character you liked.</p>
+</div>
+<section class="f4 gutter" aria-label="Option F4">
+  <span class="chip"><i aria-hidden="true"></i>Open to senior digital leadership roles</span>
+  <h3 class="display">I lead complex digital programs at <span class="hi">national scale</span>.</h3>
+  <div class="rule" aria-hidden="true"></div>
+  <div class="figs">
+    <div><b>20+</b><span>Years leading digital execution</span></div>
+    <div><b>30+</b><span>National-scale programs delivered</span></div>
+    <div><b>10M+</b><span>Users supported in live systems</span></div>
+  </div>
+  <div class="base">
+    <p>Twenty years delivering high-visibility programs across North America, coordinating product, engineering and operations end to end.</p>
+    <img src="assets/diagrams/03-demand.svg" alt="Actual participation climbing far above a flat forecast and holding, with code supply stepped up at three live ingestion events and never reaching the depletion threshold.">
+    <div class="actions">
+      <a class="btn btn-solid" href="#work">Selected Work</a>
+      <a class="btn btn-ghost" href="/Joe_Teeravechyan_Resume.pdf">Download CV</a>
+    </div>
+  </div>
+</section>
+
+<div class="opt-head" style="border-bottom: 3px solid var(--ink);">
+  <h2>Pick one and I will build it into 06-marquee.html</h2>
+</div>
+
+</body>
+</html>
