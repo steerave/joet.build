@@ -78,23 +78,63 @@
   .nav nav { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 30px); }
   .nav nav a { color: var(--ink); font-size: 14px; font-weight: 500; }
 
-  /* ---------- hero ---------- */
-  .hero { padding-block: clamp(24px, 3vw, 40px) clamp(48px, 6vw, 80px); }
-  .hero h1 {
-    font-size: clamp(58px, 13.4vw, 210px);
-    text-transform: uppercase;
-    margin-left: -0.055em;
+  /* ---------- hero (F3 Band) ----------
+     11vw keeps the line inside the margins at every width, so it aligns left
+     like the rest of the page. Above ~14.4vw it would outrun the window and
+     need centring plus negative margins; that is a different hero. */
+  .hero-top {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(30px, 3.6vw, 52px) clamp(16px, 2vw, 28px);
   }
-  .hero h1 .thin { font-weight: 600; letter-spacing: -0.03em; }
-  .hero h1 .rule { display: block; height: 6px; background: var(--ink); margin-block: clamp(10px, 1.4vw, 20px); }
-  .hero h1 .blue { color: var(--accent); }
+  .hero-top .wash {
+    position: absolute;
+    inset: auto 0 -10% auto;
+    width: 40%;
+    opacity: 0.16;
+    pointer-events: none;
+  }
+  .hero-top .wash img { display: block; width: 100%; height: auto; }
+  .hero-top h1 {
+    position: relative;
+    font-size: max(40px, 11vw);
+    line-height: 0.84;
+    text-transform: uppercase;
+    white-space: nowrap;
+    margin: 0;
+  }
+
+  /* full-bleed credential band */
+  .hero-band {
+    background: var(--ink);
+    color: var(--bone-on-ink);
+    overflow: hidden;
+    padding-block: 15px;
+  }
+  .hero-band .track { display: flex; width: max-content; animation: band-slide 34s linear infinite; }
+  .hero-band ul {
+    display: flex;
+    gap: clamp(28px, 4vw, 56px);
+    margin: 0;
+    padding: 0 clamp(14px, 2vw, 28px) 0 0;
+    list-style: none;
+  }
+  .hero-band li {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .hero-band li.hi { color: oklch(0.72 0.13 252); }
+  @keyframes band-slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
   .hero-foot {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(240px, auto);
     gap: clamp(24px, 4vw, 56px);
     align-items: end;
-    margin-top: clamp(28px, 3.4vw, 44px);
+    padding-block: clamp(28px, 3.4vw, 44px) clamp(44px, 5.6vw, 80px);
   }
   .hero-foot p { margin: 0; font-size: clamp(16px, 1.5vw, 19px); line-height: 1.5; max-width: 46ch; color: var(--ink-soft); }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -187,6 +227,8 @@
     }
     .edge span { writing-mode: horizontal-tb; transform: none; letter-spacing: 0.18em; }
     .shell { margin-left: 0; }
+    .hero-top h1 { white-space: normal; font-size: clamp(40px, 12.5vw, 96px); }
+    .hero-top .wash { display: none; }
     .hero-foot { grid-template-columns: minmax(0, 1fr); align-items: start; }
     .fig-row { grid-template-columns: minmax(0, 1fr); }
     .fig:nth-child(2), .fig:nth-child(3) { margin-top: 0; }
@@ -206,6 +248,7 @@
     transform: none;
     transition: opacity 720ms cubic-bezier(0.16, 1, 0.3, 1),
                 transform 720ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--rv-delay, 0ms);
   }
   @media (prefers-reduced-motion: reduce) {
     html.reveal-ready .rv { opacity: 1; transform: none; transition: none; }
@@ -246,13 +289,30 @@
 
 <main id="main">
 
-  <section class="hero gutter" aria-label="Introduction">
-    <h1 class="display">
-      National
-      <span class="rule" aria-hidden="true"></span>
-      <span class="thin">Scale</span>
-    </h1>
-    <div class="hero-foot">
+  <section class="hero" aria-label="Introduction">
+    <div class="hero-top gutter">
+      <div class="wash" aria-hidden="true"><img src="assets/diagrams/03-demand-mark.svg" alt=""></div>
+      <h1 class="display">National Scale</h1>
+    </div>
+
+    <div class="hero-band">
+      <div class="track">
+        <ul>
+          <li>20+ Years leading digital execution</li><li aria-hidden="true">&middot;</li>
+          <li>30+ National-scale programs delivered</li><li aria-hidden="true">&middot;</li>
+          <li class="hi">10M+ Users supported in live systems</li><li aria-hidden="true">&middot;</li>
+          <li>North America</li><li aria-hidden="true">&middot;</li>
+        </ul>
+        <ul aria-hidden="true">
+          <li>20+ Years leading digital execution</li><li>&middot;</li>
+          <li>30+ National-scale programs delivered</li><li>&middot;</li>
+          <li class="hi">10M+ Users supported in live systems</li><li>&middot;</li>
+          <li>North America</li><li>&middot;</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hero-foot gutter">
       <p>I lead complex digital programs at national scale. Twenty years delivering high-visibility programs across North America.</p>
       <div class="hero-actions">
         <a class="btn btn-solid" href="#work">Selected Work</a>
@@ -392,7 +452,7 @@
     if (!root.classList.contains('reveal-ready')) return;
 
     var groups = [
-      ['.hero h1', '.hero-foot'],
+      ['.hero-top h1', '.hero-foot'],
       ['.figures .label', '.fig'],
       ['.slab'],
       ['.quote p', '.quote .label'],
@@ -409,12 +469,17 @@
       });
     }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
 
+    // printing must never drop content the reader has not scrolled to
+    window.addEventListener('beforeprint', function () {
+      document.querySelectorAll('.rv').forEach(function (el) { el.classList.add('is-in'); });
+    });
+
     groups.forEach(function (selectors) {
       var step = 0;
       selectors.forEach(function (sel) {
         document.querySelectorAll(sel).forEach(function (el) {
           el.classList.add('rv');
-          el.style.transitionDelay = Math.min(step, 5) * 90 + 'ms';
+          el.style.setProperty('--rv-delay', Math.min(step, 5) * 90 + 'ms');
           step++;
           io.observe(el);
         });

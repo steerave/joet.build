@@ -2,8 +2,8 @@
 
 ## Current Status
 > **v3.0.1 shipped.** Site live at [joet.build](https://www.joet.build).
-> **v4 direction chosen (2026-08-19): Marquee, Direction F. Hero leaning F3 (Band).**
-> Open question: the F3 headline size. Use `mockups/06-marquee-hero-f3-size.html` to pick a vw value.
+> **v4 settled (2026-08-19): Marquee (Direction F) with the F3 Band hero at 11vw.**
+> `mockups/06-marquee.html` is the complete reference build. Next step is porting it into `app/` and `components/`.
 > No production code has changed. Nothing in `app/` or `components/` was touched.
 
 ---
@@ -87,7 +87,7 @@ Triggered by `$impeccable critique` finding multiple anti-pattern violations and
 
 ## Next Steps (v4, Marquee)
 
-1. **Set the F3 headline size** using `mockups/06-marquee-hero-f3-size.html`, then build F3 into `mockups/06-marquee.html`. Everything else in Marquee is settled.
+1. Design is settled. `mockups/06-marquee.html` is the reference build: F3 Band hero at 11vw, credential band, stepped figures, alternating case study slabs with diagrams, studies, about, CTA.
 2. Build the chosen hero into `mockups/06-marquee.html` so the whole page can be read as one piece.
 3. Rewrite `DESIGN_SYSTEM.md` for the Marquee register before touching any component. Fonts become Bricolage Grotesque + Work Sans; palette becomes bone / ink / one steel blue.
 4. Port into `app/` and `components/`, one section at a time. The scroll-reveal script in the probe is vanilla; the real site already has `components/ScrollReveal.tsx`, so reuse that rather than porting the script.
@@ -205,3 +205,21 @@ Two bugs found and fixed while verifying:
 
 - The first version used a hard-coded 14.4vw threshold. Between 14.2 and 14.4vw it reported "not cropping" and switched to left alignment, but the line still spilled 24px off the right, because the switch point depends on the gutter as well as the window. It now measures the rendered glyph run and decides from that. Verified across ten sizes from 7vw to 18vw: no state where the label disagrees with the geometry, and no sideways page scroll at any size.
 - The F3 watermark used the full demand diagram. Once the headline shrank, the diagram's labels showed through the wash and read as stray text on the page. Swapped to the wordless mark at slightly higher opacity.
+
+### Session 8 - F3 built in at 11vw (2026-08-19)
+
+User picked the "Comfortable" preset. F3 is now the hero in `mockups/06-marquee.html`.
+
+Structure: `.hero-top` (gutter, wordless demand mark as a wash) then a full-bleed `.hero-band` ticker then `.hero-foot` (tagline and calls to action). The band sits outside the gutter so it spans the full shell width; the other two blocks carry the gutter themselves.
+
+**11vw is a deliberate choice, not a default.** At 11vw the line always sits inside the margins at any window width, so it aligns left like everything else on the page. The cropped look needs about 14.4vw or more. Changing the size past that threshold also means changing the alignment to centred with negative inline margins, or the line spills off one side only.
+
+**No availability chip in the hero.** The fixed edge strip already states it and the band carries the numbers. Repeating it would have said the same thing twice above the fold.
+
+**Two things worth knowing for the port.**
+
+A long detour went into what looked like the reveal animation being broken: nothing faded in, and elements stayed at opacity 0 even after the hiding rule stopped applying. The cause was the automation browser tab being backgrounded. Chrome does not run `IntersectionObserver` for a hidden document and freezes its transitions in a `running` state. Not a site bug, and it does not affect real visitors.
+
+It did surface a real flaw though. The stagger was set as an inline `transition-delay` on every revealed element, which left each one carrying a zero-duration delayed transition even at rest. That is what held elements at the wrong opacity once the rule stopped matching. The delay now lives in a `--rv-delay` custom property that only the revealed state reads, so a resting element has no transition at all. Verified: zero stray transitions on a resting element, and removing the enabling class restores all 24 elements to full opacity immediately, where before 15 stayed stuck.
+
+Also added a `beforeprint` handler that reveals everything, so printing cannot drop content the reader has not scrolled past.

@@ -16,6 +16,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com).
 
 ### Changed
 - The F3 hero watermark uses the wordless demand mark instead of the full diagram. At smaller headline sizes the full diagram's labels showed through and read as stray text.
+- Marquee's hero is now F3 (Band) at 11vw: one large headline sitting inside the margins, a full-bleed moving credential band under it, then the tagline and calls to action. The old two-stacked-words-split-by-a-bar hero is gone. 11vw keeps the line inside the margins at every window width, so it aligns left with the rest of the page; the cropped variant would need roughly 14.4vw or more, which was too large.
+- The availability line is not repeated in the hero. The vertical edge strip already carries it, and the band carries the numbers, so a chip would have said the same thing twice on one screen.
+- The reveal stagger moved from an inline `transition-delay` on each element to a `--rv-delay` custom property read only by the revealed state. The old form left every element carrying a zero-duration delayed transition at rest, which could hold an element at the wrong opacity.
+- Printing now reveals everything first, so a printed page never drops content the reader had not scrolled to.
 - Marquee (Direction F) is the chosen direction. Four fixes applied to it:
   - **Hover buffer.** Selected Work rows now keep a 28px gap between the text and the edge of the hover band, so highlighting a row no longer pushes the copy flush against it. Keyboard focus paints the same band, which it previously did not.
   - **Scroll motion.** Sections and rows fade and rise as they enter view, staggered within each group. The hidden state only exists once a script has confirmed the visitor has not asked for reduced motion, so with reduced motion or with JavaScript off nothing is ever hidden.
