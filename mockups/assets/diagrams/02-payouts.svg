@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 495" role="img" aria-labelledby="t2 d2">
+  <title id="t2">Check fulfillment replaced by a guarded real-time payout path</title>
+  <desc id="d2">The retired path ran win, approve, print, mail, received, and took days to weeks. The replacement path runs win, validate, guardrails, partner API, paid, and completes in seconds, with monitoring and a fail-safe wrapped around the guarded steps.</desc>
+  <style>
+    .ink   { stroke: #16161c; fill: none; }
+    .mid   { stroke: #6b6b78; fill: none; }
+    .faint { stroke: #c2c2cc; fill: none; }
+    .tx    { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #16161c; }
+    .tm    { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #6b6b78; }
+    .node  { font-size: 14px; font-weight: 600; letter-spacing: 0.6px; text-anchor: middle; }
+    .sml   { font-size: 14px; letter-spacing: 1.8px; }
+    .cap   { font-size: 16px; }
+    .dash  { stroke-dasharray: 7 5; }
+  </style>
+
+  <!-- retired path -->
+  <text class="tm sml" x="60" y="42">REPLACED</text>
+  <g class="mid dash" stroke-width="1.6">
+    <rect x="60"  y="58" width="120" height="40"/>
+    <rect x="220" y="58" width="120" height="40"/>
+    <rect x="380" y="58" width="120" height="40"/>
+    <rect x="540" y="58" width="120" height="40"/>
+    <rect x="700" y="58" width="120" height="40"/>
+    <path d="M180 78 H 220 M340 78 H 380 M500 78 H 540 M660 78 H 700"/>
+  </g>
+  <g class="tm node">
+    <text x="120" y="83">WIN</text>
+    <text x="280" y="83">APPROVE</text>
+    <text x="440" y="83">PRINT</text>
+    <text x="600" y="83">MAIL</text>
+    <text x="760" y="83">RECEIVED</text>
+  </g>
+  <g class="mid" stroke-width="1.4">
+    <path d="M60 126 H 820"/>
+    <path d="M60 118 V 134 M820 118 V 134"/>
+  </g>
+  <text class="tm sml" x="440" y="158" text-anchor="middle">DAYS TO WEEKS</text>
+
+  <line class="faint" x1="36" y1="196" x2="844" y2="196" stroke-width="1"/>
+
+  <!-- replacement path -->
+  <text class="tx sml" x="60" y="240">NOW</text>
+  <g class="ink" stroke-width="2">
+    <rect x="60"  y="256" width="120" height="40"/>
+    <rect x="220" y="256" width="120" height="40"/>
+    <rect x="380" y="256" width="120" height="40"/>
+    <rect x="540" y="256" width="120" height="40"/>
+    <rect x="700" y="256" width="120" height="40"/>
+    <path d="M180 276 H 214 M340 276 H 374 M500 276 H 534 M660 276 H 694"/>
+  </g>
+  <g fill="#16161c">
+    <path d="M220 276 L 206 269 L 206 283 Z"/>
+    <path d="M380 276 L 366 269 L 366 283 Z"/>
+    <path d="M540 276 L 526 269 L 526 283 Z"/>
+    <path d="M700 276 L 686 269 L 686 283 Z"/>
+  </g>
+  <g class="tx node">
+    <text x="120" y="281">WIN</text>
+    <text x="280" y="281">VALIDATE</text>
+    <text x="440" y="281">GUARDRAILS</text>
+    <text x="600" y="281">PARTNER API</text>
+    <text x="760" y="281">PAID</text>
+  </g>
+
+  <!-- monitoring and fail-safe wrapped around the guarded steps -->
+  <path class="mid dash" d="M440 296 V 336 H 600 V 296" stroke-width="1.6"/>
+  <text class="tm sml" x="520" y="360" text-anchor="middle">MONITOR / FAIL-SAFE</text>
+
+  <g class="ink" stroke-width="1.4">
+    <path d="M60 394 H 820"/>
+    <path d="M60 386 V 402 M820 386 V 402"/>
+  </g>
+  <text class="tx sml" x="440" y="426" text-anchor="middle">SECONDS</text>
+
+  <text class="tm cap" x="36" y="470">No partner sandbox was available, so the integration was validated through controlled, low-risk production checks.</text>
+</svg>

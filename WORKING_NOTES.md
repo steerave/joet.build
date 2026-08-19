@@ -2,7 +2,7 @@
 
 ## Current Status
 > **v3.0.1 shipped.** Site live at [joet.build](https://www.joet.build).
-> **v4 direction exploration open (2026-08-19)** — four bold probes built in `mockups/`, awaiting a pick.
+> **v4 direction exploration open (2026-08-19)**: four bold probes built in `mockups/`, awaiting a pick.
 > No production code has changed. Nothing in `app/` or `components/` was touched.
 
 ---
@@ -124,7 +124,10 @@ Built all 9 sections; deployed; tagged `v1.0`.
 ### Session 3 — v2.0 Redesign (2026-04-10)
 Brainstormed v2 direction; wrote spec + plan in `docs/superpowers/`; implemented Dark Craft / Executive Blue; deployed; tagged `v2.0`.
 
-### Session 5 — v4 direction exploration (2026-08-19)
+### Session 4 — v3.0 Redesign (2026-04-30)
+Ran `$impeccable critique` against v2; surfaced multiple AI-portfolio anti-patterns and WCAG failures. Built three tonal probes (`mockups/01-editorial.html`, `02-boardroom.html`, `03-quiet-executive.html`); user picked C (quiet executive) and 2A (Inter Tight + Inter). Refactored case studies to list + detail pattern; recolored entire palette per contrast and "no pure black/white" rule; removed all dev-cosplay elements; build passes.
+
+### Session 5 - v4 direction exploration (2026-08-19)
 User asked for bold, creative, non-traditional directions, reversing the v3 "quiet executive" call.
 Confirmed two things by interview: boldness comes from structure and scale, not saturated color; and which lanes to build.
 
@@ -134,17 +137,29 @@ Built four probes, each with the full real content and all three case studies:
 
 | File | Direction | Fonts | Palette |
 |---|---|---|---|
-| `mockups/04-ledger.html` | Ledger — Swiss brutalist archive | Archivo Black + Archivo | Warm paper, near-black ink, one vermilion |
-| `mockups/05-control-room.html` | Control Room — operational telemetry | Chivo + Chivo Mono | Dark slate, one amber |
-| `mockups/06-marquee.html` | Marquee — poster maximalism | Bricolage Grotesque + Work Sans | Bone, near-black ink, one steel blue |
-| `mockups/07-schematic.html` | Schematic — engineering drawing sheet | Barlow Condensed + Barlow | Cyanotype blue, one amber |
+| `mockups/04-ledger.html` | Ledger - Swiss brutalist archive | Archivo Black + Archivo | Warm paper, near-black ink, one vermilion |
+| `mockups/05-control-room.html` | Control Room - operational telemetry | Chivo + Chivo Mono | Dark slate, one amber |
+| `mockups/06-marquee.html` | Marquee - poster maximalism | Bricolage Grotesque + Work Sans | Bone, near-black ink, one steel blue |
+| `mockups/07-schematic.html` | Schematic - engineering drawing sheet | Barlow Condensed + Barlow | Cyanotype blue, one amber |
 
 `mockups/index.html` now groups probes into Round 1 (April) and Round 2 (August), each with an honest trade-off note.
+
+**Imagery decision (Option A).** The three stock `casestudy-*.webp` renders (particle wave, node mesh, wireframe city) were dropped from the probes. They are generic tech stock and say nothing about the work. Replaced with six hand-drawn SVGs in `mockups/assets/diagrams/`, built from the real case study facts:
+
+| Asset | Shows |
+|---|---|
+| `01-ticketless.svg` | Physical entry retired for digital; four functions running as parallel lanes through three test phases, converging on one launch |
+| `02-payouts.svg` | Retired check path (days to weeks) against the guarded real-time path (seconds), with monitoring and fail-safe around the guarded steps |
+| `03-demand.svg` | Actual participation far over a flat forecast; code supply stepped up at three live ingestion events, never reaching the depletion threshold |
+| `*-mark.svg` | Compact 160x120 versions, three or four strokes each, readable at 120px thumbnail size |
+
+All six are monochrome (ink, mid grey, hairline) on a transparent background, so they carry into any of the four directions and survive grayscale. Marquee uses the full diagrams; Ledger uses the marks. Control Room and Schematic already carry their own inline diagrams.
+
+Claude Code has no image generation. This was the alternative to wiring in an external image tool, and it is also the better answer: the diagrams are unique to Joe and they prove the claim rather than decorate it. If photography is wanted later, use real stock (Unsplash), not AI-generated imagery, which is exactly the tell the anti-references warn about.
+
+Verified in browser: every SVG label measured with `getBBox()` for overflow and collisions. Fixed a `LAUNCH` label sitting on top of the converging lines, and loosened two node labels that cleared their boxes by only 3px. `public/casestudy-*.webp` is untouched, since the live site still uses it.
 
 All four verified in a real browser at desktop width. Bugs found and fixed during verification:
 - Marquee ghost buttons inherited the accent link color instead of ink.
 - Schematic's `DELIVERY FRAMEWORK` SVG label overflowed its box; all 14 flow labels re-measured against their boxes via `getBBox()` and resized to fit.
 - Schematic's drafting grid was a repeating gradient painted across the whole ~4000px document, which stalled the renderer; now `background-attachment: fixed` so it only paints the viewport.
-
-### Session 4 — v3.0 Redesign (2026-04-30)
-Ran `$impeccable critique` against v2; surfaced multiple AI-portfolio anti-patterns and WCAG failures. Built three tonal probes (`mockups/01-editorial.html`, `02-boardroom.html`, `03-quiet-executive.html`); user picked C (quiet executive) and 2A (Inter Tight + Inter). Refactored case studies to list + detail pattern; recolored entire palette per contrast and "no pure black/white" rule; removed all dev-cosplay elements; build passes.

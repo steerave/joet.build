@@ -10,9 +10,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com).
 ### Added
 - Four new design direction probes in `mockups/`, exploring a bolder register than the shipped v3 "quiet executive" look: Ledger (Swiss brutalist archive), Control Room (operational telemetry), Marquee (poster maximalism), and Schematic (engineering drawing sheet). Each is a standalone HTML page carrying the real site content, and each keeps WCAG AA contrast, survives grayscale, and respects reduced motion.
 - `PRODUCT.md` at the project root, recording the strategic context the design tooling reads: audience, purpose, brand personality, anti-references, design principles, and accessibility requirements.
+- Six hand-drawn SVG diagrams in `mockups/assets/diagrams/`, replacing the generic stock tech imagery in the probes. Each case study gets a full diagram drawn from its real facts (physical entry retired for digital and four functions converging on one launch; the retired check path against the guarded real-time payout path; participation running far over forecast while code supply is stepped up live) plus a compact mark that stays readable at thumbnail size. All are monochrome, so they carry into any direction and survive grayscale.
 
 ### Changed
 - `mockups/index.html` now groups the probes into Round 1 (April 2026) and Round 2 (August 2026), marks which option shipped, and states an honest trade-off for every new direction.
+- Mockup image paths are now self-contained under `mockups/assets/`, so the folder renders whether it is opened directly or served from any root. Previously they pointed at `../public/`, which only resolved when the whole project root was served.
 
 Nothing in `app/` or `components/` changed. The live site is untouched.
 
