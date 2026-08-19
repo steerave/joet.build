@@ -26,7 +26,6 @@ All tokens defined in `app/globals.css` under `@theme`. All text colors verified
 | Accent | `--color-accent` | `#5B8FD4` | Buttons, hover state, headline highlight span |
 | Accent Light | `--color-accent-light` | `#7AAEE0` | Hover states |
 | On Accent | `--color-on-accent` | `#0B1220` | Text on filled accent buttons (slightly bluer than bg for cohesion) |
-| Success | `--color-success` | `#4ED68A` | Availability pill dot only |
 
 **Rule:** never use `#000` or `#fff`. Every neutral is tinted toward a cool blue/grey hue. No additional colors without explicit approval.
 
@@ -79,7 +78,7 @@ DM Mono and Anybody removed in v3.0.
 
 Static. No mouse-tracking grid, no ambient glow, no decorative animation.
 
-- Availability pill: rounded-full border, 7px green dot with soft halo, "Open to senior digital leadership roles"
+- Role pill: rounded-full border, no status dot, "Senior Director of Digital Delivery - North America". The green availability dot was removed when the site stopped being a job search.
 - Headline: large Inter Tight 600, single accent span on "national scale"
 - Tagline: 19px Inter 400, max-width 600px
 - Two CTAs: primary "View Selected Work" (filled accent on dark text), ghost "Download CV"

@@ -7,12 +7,7 @@ export default function Hero() {
     >
       <div className="mx-auto max-w-content px-6 pb-24 pt-[120px] md:px-10 md:pt-[140px] lg:px-16 lg:pb-32 lg:pt-[160px]">
         <div className="hero-animate-1 mb-7 inline-flex items-center gap-[10px] rounded-full border border-border px-[14px] py-[7px] text-[13px] text-text-body">
-          <span
-            aria-hidden="true"
-            className="inline-block h-[7px] w-[7px] rounded-full bg-success"
-            style={{ boxShadow: "0 0 0 3px rgba(78,214,138,0.18)" }}
-          />
-          Open to senior digital leadership roles
+          Senior Director of Digital Delivery &middot; North America
         </div>
 
         <h1
