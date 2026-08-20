@@ -2,8 +2,9 @@
 
 ## Current Status
 > **v3.0.1 shipped.** Site live at [joet.build](https://www.joet.build).
-> **v4 settled (2026-08-19): Marquee (Direction F) with the F3 Band hero at 11vw.**
-> `mockups/06-marquee.html` is the complete reference build. Next step is porting it into `app/` and `components/`.
+> **v4.0 Marquee is LIVE at [joet.build](https://www.joet.build) (2026-08-19).**
+> The port is done: home page and all three case study pages.
+> `mockups/06-marquee.html` remains the reference build.
 > No production code has changed. Nothing in `app/` or `components/` was touched.
 
 ---
@@ -85,7 +86,17 @@ Triggered by `$impeccable critique` finding multiple anti-pattern violations and
 
 ---
 
-## Next Steps (v4, Marquee)
+## Next Steps (post v4.0)
+
+1. Real-device check on an actual phone. Mobile was verified at 387px in an iframe, not on hardware.
+2. OG image still reflects v1. Replace with a v4 hero capture.
+3. `public/casestudy-*.webp` and `public/hero-bg.webp` are now unreferenced. Delete once the design is settled.
+4. `mockups/01` to `05` and `07` still carry the old job-seeking line. Archived probes, scrub or delete when convenient.
+5. Consider whether AI Projects deserve detail pages mirroring `/work/[slug]`.
+
+---
+
+## Superseded: Next Steps (v4, Marquee)
 
 1. Design is settled. `mockups/06-marquee.html` is the reference build: F3 Band hero at 11vw, credential band, stepped figures, alternating case study slabs with diagrams, studies, about, CTA.
 2. Build the chosen hero into `mockups/06-marquee.html` so the whole page can be read as one piece.
@@ -246,3 +257,24 @@ The edge strip kept its text rather than being emptied, because the strip is a s
 **Preview published.** The mockup was packaged as a self-contained page (four diagrams inlined as base64, off-repo links neutralised) and published as an Artifact so it can be opened on a phone: https://claude.ai/code/artifact/bdbbde2b-913d-447a-a77d-da39af1752fa
 
 The build script lives in the session scratchpad, not the repo. To refresh the preview after a change, rebuild and republish the same file path.
+
+### Session 10 - Marquee ported to production (2026-08-19)
+
+The live site is now v4.0 Marquee. Shipped and verified at joet.build.
+
+**What changed.** Tokens, fonts and every component. Bone/ink/steel-blue replacing the dark palette; Bricolage Grotesque and Work Sans replacing Inter Tight and Inter. New `EdgeStrip` component. Hero is the F3 Band. Case studies are alternating full-width slabs with the hand-drawn diagrams, which also became the hero of each detail page, replacing the stock webp images. `DESIGN_SYSTEM.md` rewritten for v4 with measured contrast ratios.
+
+**Token names were reused rather than renamed** where possible, but the palette shifted enough that `text-text-primary`, `bg-surface` and friends were removed outright. A leftover class of that kind silently produces unstyled text, so after the port every file was grepped for the dead names; none remained.
+
+**Four bugs found in a real browser, all fixed before pushing:**
+
+| Bug | Cause |
+|---|---|
+| Edge strip overlapped the wordmark and headline | `.gutter` and `lg:p-0` are both single-class selectors, so source order decided the winner; `.gutter` won and `border-box` floored the strip's width at its 112px of padding instead of 44px |
+| Detail page title broke to one word per line | `max-w-[24ch]` sat on the header wrapper, where `ch` resolves against 16px body text rather than the 72px heading |
+| Page scrolled sideways on a phone | `whitespace-nowrap` on the edge strip forced 422px of text into a 387px viewport; it is only needed when the text is rotated on desktop |
+| Flipped case study row put copy in the narrow column | Swapping visual order needs the grid template mirrored too, not just `order` |
+
+**A pre-existing flaw was fixed on the way.** `ScrollReveal` set `opacity: 0` unconditionally in CSS, so with JavaScript disabled the whole page would have rendered blank. The hidden state now lives under `html.js-reveal`, added by an inline head script only when reduced motion is off and `IntersectionObserver` exists.
+
+**On verifying in this environment.** The automation browser tab runs backgrounded, so Chrome does not run `IntersectionObserver`, freezes transitions, and ignores smooth scrolling. Reveal state has to be forced manually and scrolling needs `behavior: 'instant'`. Window resizing also does not work, so mobile was checked by loading the site into a 402px iframe, which gives the media queries a real narrow viewport.
