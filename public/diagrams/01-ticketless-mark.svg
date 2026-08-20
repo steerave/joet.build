@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-label="A dashed square replaced by a solid square: physical entry becomes digital entry.">
+  <g fill="none" stroke-linecap="square">
+    <rect x="16" y="38" width="44" height="44" stroke="#6b6b78" stroke-width="2.4" stroke-dasharray="6 4"/>
+    <path d="M70 60 H 92" stroke="#16161c" stroke-width="2.4"/>
+    <rect x="100" y="38" width="44" height="44" stroke="#16161c" stroke-width="3"/>
+    <path d="M110 52 H 134 M110 60 H 134 M110 68 H 126" stroke="#16161c" stroke-width="2"/>
+  </g>
+  <path d="M92 60 L 84 55 L 84 65 Z" fill="#16161c"/>
+</svg>

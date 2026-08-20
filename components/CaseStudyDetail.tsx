@@ -5,58 +5,54 @@ import type { CaseStudy } from "@/lib/case-studies";
 
 export default function CaseStudyDetail({ data }: { data: CaseStudy }) {
   return (
-    <article className="mx-auto max-w-content px-6 pb-20 pt-12 md:px-10 lg:px-16 lg:pb-32">
+    <article className="gutter pb-16 pt-8 lg:pb-24">
       <Link
         href="/#work"
-        className="inline-flex items-center gap-2 text-[14px] text-text-muted transition-colors hover:text-text-primary"
+        className="label inline-flex items-center gap-2 py-2 text-ink-soft transition-colors hover:text-accent"
       >
-        <span aria-hidden="true">←</span>
+        <span aria-hidden="true">&larr;</span>
         Back to Selected Work
       </Link>
 
-      <div className="mt-10 max-w-prose">
-        <p className="text-[12px] uppercase tracking-[0.14em] text-accent">
-          {data.kicker}
-        </p>
-        <h1
-          className="mt-4 font-display font-semibold tracking-[-0.025em] text-text-primary"
-          style={{ fontSize: "clamp(32px, 4.2vw, 48px)", lineHeight: 1.08 }}
-        >
+      <header className="mt-8">
+        <p className="label m-0 text-accent">{data.kicker}</p>
+        {/* The ch limit belongs on the heading, not the header: ch resolves
+            against the element's own font-size, so on the wrapper it would
+            measure in body text and crush the title to one word per line. */}
+        <h1 className="mt-4 max-w-[15ch] text-balance font-display text-[clamp(32px,5.2vw,72px)] leading-[0.98] text-ink">
           {data.title}
         </h1>
-        <p
-          className="mt-6 text-text-body"
-          style={{ fontSize: "18px", lineHeight: 1.65 }}
-        >
-          {data.overview}
-        </p>
-      </div>
+      </header>
 
-      {data.image && (
-        <div className="mt-12 overflow-hidden rounded-lg border border-border">
+      <p className="mt-7 max-w-[62ch] text-[clamp(17px,1.5vw,20px)] leading-[1.6] text-ink-soft">
+        {data.overview}
+      </p>
+
+      {/* The diagram is the hero. It shows the mechanic the study is about. */}
+      <ScrollReveal>
+        <figure className="mt-10 border-t-[3px] border-ink pt-8 lg:mt-14">
           <Image
-            src={data.image}
-            alt=""
-            width={1600}
-            height={900}
+            src={data.diagram}
+            alt={data.diagramAlt}
+            width={880}
+            height={495}
             priority
-            sizes="(min-width: 1080px) 1080px, 100vw"
-            className="h-auto w-full object-cover"
+            sizes="(min-width: 1024px) 900px, 100vw"
+            className="mx-auto block h-auto w-full max-w-[900px]"
           />
-        </div>
-      )}
+        </figure>
+      </ScrollReveal>
 
-      <div className="mt-16 grid gap-12 md:grid-cols-2">
+      <div className="mt-12 grid gap-9 lg:mt-20 lg:grid-cols-2 lg:gap-14">
         <ScrollReveal>
-          <h2 className="text-[12px] uppercase tracking-[0.14em] text-text-muted">
+          <h2 className="label m-0 border-t-[3px] border-ink pt-4 text-ink-soft">
             Challenge
           </h2>
-          <ul className="mt-5 space-y-3">
+          <ul className="mt-5 list-none space-y-3.5 p-0">
             {data.challenge.map((item) => (
               <li
                 key={item}
-                className="text-text-body"
-                style={{ fontSize: "15px", lineHeight: 1.6 }}
+                className="max-w-[54ch] text-[15px] leading-[1.6] text-ink-soft"
               >
                 {item}
               </li>
@@ -64,16 +60,15 @@ export default function CaseStudyDetail({ data }: { data: CaseStudy }) {
           </ul>
         </ScrollReveal>
 
-        <ScrollReveal delay={100}>
-          <h2 className="text-[12px] uppercase tracking-[0.14em] text-text-muted">
+        <ScrollReveal delay={90}>
+          <h2 className="label m-0 border-t-[3px] border-ink pt-4 text-ink-soft">
             What I did
           </h2>
-          <ul className="mt-5 space-y-3">
+          <ul className="mt-5 list-none space-y-3.5 p-0">
             {data.whatIDid.map((item) => (
               <li
                 key={item}
-                className="text-text-body"
-                style={{ fontSize: "15px", lineHeight: 1.6 }}
+                className="max-w-[54ch] text-[15px] leading-[1.6] text-ink-soft"
               >
                 {item}
               </li>
@@ -83,39 +78,30 @@ export default function CaseStudyDetail({ data }: { data: CaseStudy }) {
       </div>
 
       <ScrollReveal>
-        <div className="mt-16 rounded-lg bg-surface p-8 md:p-10">
-          <h2 className="text-[12px] uppercase tracking-[0.14em] text-accent">
-            Impact
-          </h2>
-          <ul className="mt-5 grid gap-3 md:grid-cols-2 md:gap-x-10">
+        <section
+          aria-label="Impact"
+          className="mt-12 bg-ink px-6 py-9 text-on-ink lg:mt-20 lg:px-11 lg:py-12"
+        >
+          <h2 className="label m-0 text-accent-on-ink">Impact</h2>
+          <ul className="mt-6 grid list-none gap-4 p-0 md:grid-cols-2 md:gap-x-11">
             {data.impact.map((item) => (
-              <li
-                key={item}
-                className="text-text-primary"
-                style={{ fontSize: "15px", lineHeight: 1.55 }}
-              >
+              <li key={item} className="text-[16px] leading-[1.55]">
                 {item}
               </li>
             ))}
           </ul>
-        </div>
+        </section>
       </ScrollReveal>
 
       <ScrollReveal>
-        <p
-          className="mx-auto mt-16 max-w-prose font-display text-text-primary"
-          style={{
-            fontSize: "22px",
-            lineHeight: 1.45,
-            fontWeight: 500,
-            letterSpacing: "-0.015em",
-          }}
-        >
-          {data.insight}
-        </p>
+        <blockquote className="mt-12 border-t-[3px] border-ink pt-7 lg:mt-20">
+          <p className="m-0 max-w-[22ch] text-pretty font-display text-[clamp(24px,3.6vw,48px)] font-semibold leading-[1.06] text-ink">
+            {data.insight}
+          </p>
+        </blockquote>
       </ScrollReveal>
 
-      <p className="mt-12 text-[12px] uppercase tracking-[0.14em] text-text-muted">
+      <p className="label mt-10 text-ink-soft">
         Additional details available upon request
       </p>
     </article>

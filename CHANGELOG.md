@@ -7,6 +7,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com).
 
 ## [Unreleased]
 
+### Changed
+- **The live site is now the Marquee design.** Bone paper, near-black ink, one steel blue, in Bricolage Grotesque and Work Sans. The hero is one large headline over a full-bleed moving band of credentials. Case studies are full-width slabs that alternate sides, each carrying a hand-drawn diagram of the actual work instead of stock imagery. Case study pages lead with the diagram and put Impact on a dark band.
+- `DESIGN_SYSTEM.md` rewritten for v4. It now records measured contrast ratios for all nine colour pairs rather than asserting compliance, and documents four traps found during the port: `.gutter` fighting Tailwind padding utilities, `ch` max-widths on wrappers, unconditional `opacity: 0` for animations, and `whitespace-nowrap` forcing sideways scroll on phones.
+- Scroll reveal no longer hides content unconditionally. The hidden state is scoped under `html.js-reveal`, a class added by an inline script only when the visitor has not asked for reduced motion and `IntersectionObserver` exists, so JavaScript failing can no longer leave the page blank.
+
 ### Added
 - Four new design direction probes in `mockups/`, exploring a bolder register than the shipped v3 "quiet executive" look: Ledger (Swiss brutalist archive), Control Room (operational telemetry), Marquee (poster maximalism), and Schematic (engineering drawing sheet). Each is a standalone HTML page carrying the real site content, and each keeps WCAG AA contrast, survives grayscale, and respects reduced motion.
 - `PRODUCT.md` at the project root, recording the strategic context the design tooling reads: audience, purpose, brand personality, anti-references, design principles, and accessibility requirements.

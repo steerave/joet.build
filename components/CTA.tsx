@@ -1,58 +1,49 @@
-import ScrollReveal from "@/components/ScrollReveal";
+import ScrollReveal from "./ScrollReveal";
 
 export default function CTA() {
   return (
     <section
       id="connect"
       aria-label="Connect"
-      className="border-t border-border bg-surface"
+      className="on-ink bg-ink py-13 text-on-ink lg:py-23"
     >
-      <div className="mx-auto max-w-content px-6 py-24 md:px-10 lg:px-16 lg:py-32">
-        <div className="max-w-prose">
-          <ScrollReveal>
-            <h2
-              className="font-display font-semibold tracking-[-0.025em] text-text-primary"
-              style={{ fontSize: "clamp(28px, 3.6vw, 40px)", lineHeight: 1.08 }}
+      <div className="gutter">
+        <ScrollReveal>
+          <h2 className="m-0 -ml-[0.05em] font-display text-[clamp(64px,15vw,240px)] uppercase leading-[0.8] tracking-[-0.055em]">
+            Connect
+          </h2>
+        </ScrollReveal>
+
+        <ScrollReveal delay={90}>
+          <p className="mt-7 max-w-[54ch] text-[17px] leading-[1.6] text-on-ink-soft">
+            Always glad to talk about digital leadership, large-program
+            execution, and how AI lands inside organizational delivery.
+          </p>
+        </ScrollReveal>
+
+        <ScrollReveal delay={180}>
+          <div className="mt-8 flex flex-wrap gap-[10px]">
+            <a
+              className="btn btn-solid"
+              href="https://www.linkedin.com/in/sarun-teeravechyan/"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              Let&apos;s connect.
-            </h2>
-          </ScrollReveal>
-          <ScrollReveal delay={100}>
-            <p
-              className="mt-5 text-text-body"
-              style={{ fontSize: "17px", lineHeight: 1.6 }}
+              LinkedIn
+            </a>
+            <a className="btn btn-ghost" href="mailto:steerave@gmail.com">
+              Email
+            </a>
+            <a
+              className="btn btn-ghost"
+              href="/Joe_Teeravechyan_Resume.pdf"
+              target="_blank"
+              rel="noopener"
             >
-              Always glad to talk about digital leadership, large-program
-              execution, and how AI lands inside organizational delivery.
-            </p>
-          </ScrollReveal>
-          <ScrollReveal delay={200}>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a
-                href="https://www.linkedin.com/in/sarun-teeravechyan/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-accent px-[22px] py-[12px] font-display text-[14px] font-medium text-on-accent transition-colors duration-150 hover:bg-accent-light active:scale-[0.98]"
-              >
-                LinkedIn
-              </a>
-              <a
-                href="mailto:steerave@gmail.com"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-border px-[22px] py-[12px] font-display text-[14px] font-medium text-text-primary transition-colors duration-150 hover:border-text-body active:scale-[0.98]"
-              >
-                Email
-              </a>
-              <a
-                href="/Joe_Teeravechyan_Resume.pdf"
-                target="_blank"
-                rel="noopener"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-border px-[22px] py-[12px] font-display text-[14px] font-medium text-text-primary transition-colors duration-150 hover:border-text-body active:scale-[0.98]"
-              >
-                Download CV
-              </a>
-            </div>
-          </ScrollReveal>
-        </div>
+              Download CV
+            </a>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );

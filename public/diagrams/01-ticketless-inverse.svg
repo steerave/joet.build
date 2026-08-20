@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 495" role="img" aria-labelledby="t1 d1">
+  <title id="t1">Physical to digital participation, delivered through one standardized framework</title>
+  <desc id="d1">Physical entry is retired in favour of digital entry. Below, four functions - product, engineering, QA and operations - run as parallel lanes through three test phases and converge on a single national launch.</desc>
+  <style>
+    .ink   { stroke: #ebe8df; fill: none; }
+    .mid   { stroke: #9a9aa6; fill: none; }
+    .faint { stroke: #4a4a58; fill: none; }
+    .tx    { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #ebe8df; }
+    .tm    { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #9a9aa6; }
+    .lbl   { font-size: 17px; font-weight: 600; letter-spacing: 1.6px; }
+    .sml   { font-size: 14px; letter-spacing: 1.8px; }
+    .cap   { font-size: 16px; }
+    .dash  { stroke-dasharray: 7 5; }
+  </style>
+
+  <!-- transition: physical is retired, digital replaces it -->
+  <rect class="mid dash" x="36" y="48" width="168" height="56" stroke-width="1.6"/>
+  <text class="tm sml" x="56" y="82">PHYSICAL ENTRY</text>
+
+  <path class="ink" d="M216 76 H 268" stroke-width="2"/>
+  <path d="M268 76 L 254 69 L 254 83 Z" fill="#ebe8df"/>
+
+  <rect class="ink" x="280" y="48" width="168" height="56" stroke-width="2"/>
+  <text class="tx sml" x="300" y="82">DIGITAL ENTRY</text>
+
+  <text class="tm cap" x="470" y="82">First ticketless participation system across the U.S.</text>
+
+  <line class="faint" x1="36" y1="132" x2="844" y2="132" stroke-width="1"/>
+
+  <!-- three test phases -->
+  <text class="tm sml" x="264" y="164">TEST 1</text>
+  <text class="tm sml" x="384" y="164">TEST 2</text>
+  <text class="tm sml" x="504" y="164">TEST 3</text>
+  <path class="faint dash" d="M300 176 V 366 M420 176 V 366 M540 176 V 366" stroke-width="1.4"/>
+
+  <!-- four functions running as parallel lanes -->
+  <text class="tx lbl" x="36" y="203">PRODUCT</text>
+  <text class="tx lbl" x="36" y="253">ENGINEERING</text>
+  <text class="tx lbl" x="36" y="303">QA</text>
+  <text class="tx lbl" x="36" y="353">OPERATIONS</text>
+
+  <path class="ink" d="M200 197 H 660 M200 247 H 660 M200 297 H 660 M200 347 H 660" stroke-width="2"/>
+
+  <!-- convergence on a single launch -->
+  <path class="ink" d="M660 197 C 716 197, 720 272, 764 272" stroke-width="2"/>
+  <path class="ink" d="M660 247 C 716 247, 720 272, 764 272" stroke-width="2"/>
+  <path class="ink" d="M660 297 C 716 297, 720 272, 764 272" stroke-width="2"/>
+  <path class="ink" d="M660 347 C 716 347, 720 272, 764 272" stroke-width="2"/>
+  <circle cx="782" cy="272" r="15" fill="#ebe8df"/>
+  <text class="tx sml" x="782" y="316" text-anchor="middle">LAUNCH</text>
+
+  <line class="faint" x1="36" y1="404" x2="844" y2="404" stroke-width="1"/>
+  <text class="tm cap" x="36" y="436">Ten or more stakeholder groups, one standardized delivery framework,</text>
+  <text class="tm cap" x="36" y="460">three test phases before a national launch.</text>
+</svg>

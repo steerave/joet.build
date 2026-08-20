@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-label="A curve climbing far above a flat dashed forecast line and holding.">
+  <g fill="none">
+    <path d="M16 78 H 144" stroke="#6b6b78" stroke-width="2.4" stroke-dasharray="6 4"/>
+    <path d="M16 100 C 40 96, 54 82, 72 56 C 86 36, 106 26, 144 28" stroke="#16161c" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M16 106 H 144" stroke="#c2c2cc" stroke-width="1.6"/>
+  </g>
+  <circle cx="72" cy="56" r="4" fill="#16161c"/>
+</svg>

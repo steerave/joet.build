@@ -9,6 +9,9 @@ export interface CaseStudy {
   impact: string[];
   insight: string;
   image?: string;
+  /** Hand-drawn diagram of this study's mechanic, in public/diagrams. */
+  diagram: string;
+  diagramAlt: string;
 }
 
 export const caseStudies: CaseStudy[] = [
@@ -43,6 +46,9 @@ export const caseStudies: CaseStudy[] = [
     insight:
       "Execution at scale is driven not by individual components, but by how effectively the system is coordinated end-to-end.",
     image: "/casestudy-1.webp",
+    diagram: "/diagrams/01-ticketless.svg",
+    diagramAlt:
+      "Physical entry is retired for digital entry. Product, engineering, QA and operations run as four parallel lanes through three test phases and converge on one national launch.",
   },
   {
     slug: "realtime-digital-payouts",
@@ -75,6 +81,9 @@ export const caseStudies: CaseStudy[] = [
     insight:
       "Scaling new capabilities requires not just technical execution, but disciplined risk management, visibility, and control.",
     image: "/casestudy-2.webp",
+    diagram: "/diagrams/02-payouts.svg",
+    diagramAlt:
+      "The retired path of win, approve, print and mail took days to weeks. The replacement path of win, validate, guardrails and partner API completes in seconds, with monitoring and a fail-safe around the guarded steps.",
   },
   {
     slug: "live-promotion-extreme-demand",
@@ -107,6 +116,9 @@ export const caseStudies: CaseStudy[] = [
     insight:
       "Execution at scale is defined by how effectively teams adapt when real-world demand exceeds expectations.",
     image: "/casestudy-3.webp",
+    diagram: "/diagrams/03-demand.svg",
+    diagramAlt:
+      "Actual participation climbs far above a flat forecast and holds. Code supply is stepped up at three live ingestion events and never reaches the depletion threshold.",
   },
 ];
 

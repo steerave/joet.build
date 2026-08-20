@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 495" role="img" aria-labelledby="t3 d3">
+  <title id="t3">Participation ran multiple times over forecast while code supply was scaled live</title>
+  <desc id="d3">Actual participation climbs far above the flat forecast line and holds. Below, code supply is stepped up at three live ingestion events and never reaches the depletion threshold.</desc>
+  <style>
+    .ink   { stroke: #16161c; fill: none; }
+    .mid   { stroke: #6b6b78; fill: none; }
+    .faint { stroke: #c2c2cc; fill: none; }
+    .tx    { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #16161c; }
+    .tm    { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #6b6b78; }
+    .lbl   { font-size: 15px; font-weight: 600; letter-spacing: 1.4px; }
+    .sml   { font-size: 14px; letter-spacing: 1.8px; }
+    .cap   { font-size: 16px; }
+    .dash  { stroke-dasharray: 7 5; }
+  </style>
+
+  <!-- demand against forecast -->
+  <path class="faint" d="M100 56 V 300 H 844" stroke-width="1.4"/>
+
+  <path class="mid dash" d="M100 240 H 844" stroke-width="1.8"/>
+  <text class="tm sml" x="108" y="230">FORECAST</text>
+
+  <path class="ink" d="M100 296 C 172 290, 224 258, 286 186 C 330 134, 380 96, 452 90 C 560 82, 664 100, 748 96 L 844 98" stroke-width="3"/>
+  <text class="tx lbl" x="452" y="70">ACTUAL PARTICIPATION</text>
+
+  <g class="ink" stroke-width="1.4">
+    <path d="M660 96 V 240"/>
+    <path d="M652 104 L 660 90 L 668 104"/>
+    <path d="M652 232 L 660 246 L 668 232"/>
+  </g>
+  <text class="tx sml" x="678" y="160">MULTI-FOLD</text>
+  <text class="tx sml" x="678" y="180">OVER FORECAST</text>
+
+  <line class="faint" x1="36" y1="336" x2="844" y2="336" stroke-width="1"/>
+
+  <!-- code supply stepped up live, never reaching depletion -->
+  <text class="tx lbl" x="100" y="368">CODE SUPPLY</text>
+  <path class="ink" d="M100 418 H 330 V 400 H 470 V 382 H 610 V 364 H 844" stroke-width="3"/>
+  <g fill="#16161c">
+    <circle cx="330" cy="400" r="5"/>
+    <circle cx="470" cy="382" r="5"/>
+    <circle cx="610" cy="364" r="5"/>
+  </g>
+  <path class="faint dash" d="M330 405 V 438 M470 387 V 438 M610 369 V 438" stroke-width="1.2"/>
+
+  <path class="mid dash" d="M100 442 H 844" stroke-width="1.8"/>
+  <text class="tm sml" x="100" y="464">DEPLETION THRESHOLD, NEVER REACHED</text>
+  <text class="tm sml" x="844" y="464" text-anchor="end">3 LIVE INGESTION EVENTS</text>
+</svg>

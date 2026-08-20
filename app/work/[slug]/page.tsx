@@ -41,7 +41,7 @@ export default async function WorkDetailPage({
   return (
     <>
       <Nav />
-      <main>
+      <main id="main">
         <CaseStudyDetail data={study} />
       </main>
       <CTA />

@@ -1,45 +1,79 @@
+import Image from "next/image";
+
+const credentials = [
+  { text: "20+ Years leading digital execution", accent: false },
+  { text: "30+ National-scale programs delivered", accent: false },
+  { text: "10M+ Users supported in live systems", accent: true },
+  { text: "North America", accent: false },
+];
+
+function Band({ hidden = false }: { hidden?: boolean }) {
+  return (
+    <ul aria-hidden={hidden || undefined} className="m-0 flex list-none items-center p-0">
+      {credentials.map(({ text, accent }) => (
+        <li
+          key={text}
+          className={`label flex items-center whitespace-nowrap text-[13px] tracking-[0.2em] ${
+            accent ? "text-accent-on-ink" : ""
+          }`}
+        >
+          {text}
+          <span aria-hidden="true" className="mx-7 opacity-60 lg:mx-14">
+            &middot;
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function Hero() {
   return (
-    <section
-      id="hero"
-      aria-label="Introduction"
-      className="relative overflow-hidden"
-    >
-      <div className="mx-auto max-w-content px-6 pb-24 pt-[120px] md:px-10 md:pt-[140px] lg:px-16 lg:pb-32 lg:pt-[160px]">
-        <div className="hero-animate-1 mb-7 inline-flex items-center gap-[10px] rounded-full border border-border px-[14px] py-[7px] text-[13px] text-text-body">
-          Senior Director of Digital Delivery &middot; North America
+    <section id="hero" aria-label="Introduction">
+      {/* Headline. 11vw keeps the line inside the margins at every width, so it
+          aligns left with the rest of the page rather than being cropped. */}
+      <div className="gutter relative overflow-hidden pb-4 pt-8 sm:pb-5 sm:pt-11 lg:pb-7 lg:pt-13">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-[-10%] right-0 hidden w-2/5 opacity-[0.16] lg:block"
+        >
+          <Image
+            src="/diagrams/03-demand-mark.svg"
+            alt=""
+            width={160}
+            height={120}
+            className="h-auto w-full"
+            priority
+          />
         </div>
 
-        <h1
-          className="hero-animate-2 font-display font-semibold leading-[1.02] tracking-[-0.035em] text-text-primary"
-          style={{ fontSize: "clamp(40px, 6vw, 72px)" }}
-        >
-          I lead complex digital programs at{" "}
-          <span className="text-accent">national scale</span>.
+        <h1 className="hero-animate-1 relative m-0 font-display text-[clamp(40px,12.5vw,96px)] uppercase leading-[0.84] lg:whitespace-nowrap lg:text-[max(40px,11vw)]">
+          National Scale
         </h1>
+      </div>
 
-        <p
-          className="hero-animate-3 mt-7 max-w-[640px] text-text-body"
-          style={{ fontSize: "19px", lineHeight: 1.5 }}
-        >
-          Twenty years delivering high-visibility programs across North America.
-          Now studying how AI reshapes organizational delivery: where it fits,
-          how systems are designed around existing workflows, and how teams
-          adapt as adoption lands.
+      {/* Credential band, full bleed. */}
+      <div className="hero-animate-2 overflow-hidden bg-ink py-[15px] text-on-ink">
+        <div className="band-track">
+          <Band />
+          <Band hidden />
+        </div>
+      </div>
+
+      <div className="gutter hero-animate-3 grid items-end gap-6 pb-11 pt-7 sm:gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(240px,auto)] lg:gap-14 lg:pb-20 lg:pt-11">
+        <p className="m-0 max-w-[46ch] text-[clamp(16px,1.5vw,19px)] leading-[1.5] text-ink-soft">
+          I lead complex digital programs at national scale. Twenty years
+          delivering high-visibility programs across North America.
         </p>
-
-        <div className="hero-animate-4 mt-10 flex flex-wrap items-center gap-3">
-          <a
-            href="#work"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-accent px-[22px] py-[12px] font-display text-[14px] font-medium text-on-accent transition-colors duration-150 hover:bg-accent-light active:scale-[0.98]"
-          >
-            View Selected Work
+        <div className="flex flex-wrap gap-[10px]">
+          <a className="btn btn-solid" href="#work">
+            Selected Work
           </a>
           <a
+            className="btn btn-ghost"
             href="/Joe_Teeravechyan_Resume.pdf"
             target="_blank"
             rel="noopener"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-border px-[22px] py-[12px] font-display text-[14px] font-medium text-text-primary transition-colors duration-150 hover:border-text-body active:scale-[0.98]"
           >
             Download CV
           </a>
