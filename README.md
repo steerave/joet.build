@@ -59,6 +59,7 @@ public/
   casestudy-1.webp / casestudy-2.webp / casestudy-3.webp
   Joe_Teeravechyan_Resume.pdf  — Resume PDF (linked from nav, hero, CTA)
 docs/
+  features.md             — Feature list: what is built and what is left (open work in open-items.md)
   superpowers/specs/      — Design specs
   superpowers/plans/      — Implementation plans
 ```
