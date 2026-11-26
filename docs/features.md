@@ -72,9 +72,9 @@ Nothing is open.
 **Left:**
 
 - 3: Joe says if each card should open its own project. Today all three open his GitHub profile.
-  The question is asked under WEB-F9-3.
+  Open items: 7.
 - 4: Joe says if the projects should get pages of their own, like the case studies.
-  The question is asked under WEB-F9-3.
+  Open items: 7.
 
 ## 4. About Joe and getting in touch
 
@@ -92,7 +92,7 @@ Nothing is open.
 **Left:**
 
 - 5: Joe says if a CV button still fits a site that is not a job search.
-  The question is asked under WEB-F9-3.
+  Open items: 7.
 
 ## 5. How a shared link looks
 
