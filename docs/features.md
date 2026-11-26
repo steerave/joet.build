@@ -72,8 +72,12 @@ Nothing is open.
 **Left:**
 
 - 3: Joe says if each card should open its own project. Today all three open his GitHub profile.
+  You get: A visitor who clicks a project lands on that project, not on your profile. Your answer sets it.
+  Marks: middle gain, small job, Joe answers.
   Open items: 7.
 - 4: Joe says if the projects should get pages of their own, like the case studies.
+  You get: One rule is settled: the AI projects get pages of their own, or not. Nothing is built before it.
+  Marks: small gain, small job, Joe answers.
   Open items: 7.
 
 ## 4. About Joe and getting in touch
@@ -92,6 +96,8 @@ Nothing is open.
 **Left:**
 
 - 5: Joe says if a CV button still fits a site that is not a job search.
+  You get: The site stops asking for a CV download in three places, or you choose to keep it.
+  Marks: middle gain, small job, Joe answers.
   Open items: 7.
 
 ## 5. How a shared link looks
@@ -99,6 +105,7 @@ Nothing is open.
 **Id:** WEB-F5
 **State:** half built
 **What it does:** When someone pastes the link into LinkedIn, a message or an email, the preview shows a title, a line about Joe and a picture.
+**Works for real when:** A link to the site, pasted into LinkedIn or a message, shows a picture of the new first screen.
 
 **Done:**
 
@@ -107,6 +114,8 @@ Nothing is open.
 **Left:**
 
 - 2: A picture for the preview, made from the new first screen. The files hold no picture for it today.
+  You get: A link you share shows a picture of the site, not a bare title.
+  Marks: big gain, small job, Claude does, must-have.
   Open items: 2.
 
 ## 6. Readable by everyone, on any screen
@@ -125,6 +134,8 @@ Nothing is open.
 **Left:**
 
 - 5: Check every page on a real phone. Only a narrow test window was used so far.
+  You get: Proof that every page looks right on a real phone, where most shared links are opened.
+  Marks: middle gain, small job, Joe does.
   Open items: 1.
 
 ## 7. Trying designs before building them
@@ -144,6 +155,8 @@ Nothing is open.
 **Left:**
 
 - 6: Take the old "open to roles" line out of the archived samples, or delete them.
+  You get: Nothing in the public project says you are looking for a job.
+  Marks: small gain, small job, Claude does.
   Open items: 5.
 
 ## 8. Putting the site live
@@ -161,6 +174,8 @@ Nothing is open.
 **Left:**
 
 - 4: Mark the Marquee design as version 4.0, the way the earlier versions were marked.
+  You get: The live design has a version name, so it can be brought back like the three before it.
+  Marks: small gain, small job, Claude does.
   Open items: 3.
 
 ## 9. Housekeeping
@@ -172,8 +187,14 @@ Nothing is open.
 **Left:**
 
 - 1: Remove the pictures and starter files the site no longer uses.
+  You get: A tidier project. Nothing changes on the site.
+  Marks: small gain, small job, Claude does.
   Open items: 4.
 - 2: The notes on top of the project still describe the old dark site, and one still says the goal is a new job.
+  You get: A new session starts from the real site, and does not think the goal is a new job.
+  Marks: middle gain, small job, Claude does.
   Open items: 6.
 - 3: Joe answers three questions: the AI project links, pages for the AI projects, and the CV button.
+  You get: Three choices are settled: the project links, pages for the projects, and the CV button.
+  Marks: middle gain, small job, Joe answers.
   Open items: 7.
