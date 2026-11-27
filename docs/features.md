@@ -11,7 +11,7 @@ Last real work: 2026-08-19, putting the new "Marquee" design live on the real si
 ## How to read this file
 
 A feature is one thing the project does for Joe, named in plain words.
-Its state is `built` (Joe uses it today on the real site), `half built` (a part works, and a main part is missing or was never used for real) or `backlog` (nothing is built).
+Its state is `built` (Joe uses it today on the real site), `half built` (a part works, and a main part is missing, or Joe never used it on his real work) or `backlog` (nothing is built).
 `WEB-F4` is feature 4, `WEB-F4-2` is line 2 of feature 4, and `WEB-3` is open item 3 of `docs/open-items.md`.
 An id never changes and is never given again.
 A line keeps its number when it moves from "Left" to "Done".
@@ -109,7 +109,7 @@ Nothing is open.
 **Id:** WEB-F5
 **State:** half built
 **What it does:** When someone pastes a link to joet.build into LinkedIn, a message or an email, the preview shows a title, a line about Joe and a picture.
-**Works for real when:** A link to the site, pasted into LinkedIn or a message, shows a picture of the new first screen.
+**Ready to use when:** A link to the site, pasted into LinkedIn or a message, shows a picture of the new first screen.
 
 **Done:**
 
