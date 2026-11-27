@@ -6,6 +6,7 @@ It shows three de-identified case studies, his track record, his personal AI pro
 Last real work: 2026-08-19, putting the new "Marquee" design live on the real site.
 
 **Code:** WEB
+**Use:** parked
 
 ## How to read this file
 
