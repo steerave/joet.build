@@ -25,7 +25,7 @@ Done looks like: the home page and all three case study pages have been opened o
 
 **Status:** open
 **Feature:** WEB-F5 How a shared link looks
-**Plain:** When the link is shared, the preview has a title and a line but no picture of the new design.
+**Plain:** A shared link to joet.build shows a title and a line about Joe, but no picture of the site as it looks today.
 
 Found 2026-11-26, writing the feature list.
 
@@ -39,7 +39,7 @@ Done looks like: a share picture made from the v4 first screen is in the repo an
 
 **Status:** open
 **Feature:** WEB-F8 Putting the site live
-**Plain:** The new design went live in August but was never marked as a version, the way the three before it were.
+**Plain:** The design that joet.build shows since 2026-08-19 has no version number in the project's history. The four earlier versions have one, so Claude can bring them back.
 
 Found 2026-11-26, writing the feature list.
 
@@ -84,7 +84,7 @@ Done looks like: no file in the repo carries the job-seeking line, and `mockups/
 
 **Status:** open
 **Feature:** WEB-F9 Housekeeping
-**Plain:** The notes a new session reads first describe an older version of the site, and one still says the goal is a new job.
+**Plain:** The notes that a new Claude session reads first describe the old dark design of joet.build. One still says the goal of the site is a new job.
 
 Found 2026-11-26, writing the feature list.
 
@@ -100,7 +100,7 @@ Done looks like: `CLAUDE.md`, `README.md`, `WORKING_NOTES.md` and the memory not
 
 **Status:** open
 **Feature:** WEB-F9 Housekeeping
-**Plain:** Question for Joe: three small choices about the AI project cards and the CV button.
+**Plain:** Question for Joe: three questions about joet.build, such as: does the "Download CV" button stay, now that the site is not a job search? The other two ask where the three AI project cards lead, and if those projects get pages of their own.
 
 Found 2026-11-26, writing the feature list.
 
