@@ -72,12 +72,14 @@ Nothing is open.
 
 **Left:**
 
-- 3: Joe says if each card should open its own project. Today all three open his GitHub profile.
-  You get: A visitor who clicks a project lands on that project, not on your profile. Your answer sets it.
+- 3: Joe answers: should each of the three AI project cards on the home page of joet.build open its own project on GitHub?
+  Today all three cards open Joe's GitHub profile, not a project. No file says if the three projects are public on GitHub, and a visitor can open a project only when it is public.
+  You get: Claude knows where each card must lead. If you say yes, a visitor who clicks a card sees that one project, not your whole profile.
   Marks: middle gain, small job, Joe answers.
   Open items: 7.
-- 4: Joe says if the projects should get pages of their own, like the case studies.
-  You get: One rule is settled: the AI projects get pages of their own, or not. Nothing is built before it.
+- 4: Joe answers: should each personal AI project get a page of its own on joet.build, like the three case studies?
+  Today each of the three AI projects is one card on the home page, and each case study has a full page. The question has waited on the to-do list since April 2026. Nothing is built.
+  You get: The question leaves the to-do list. If you say yes, Claude builds a page for each AI project. If you say no, the cards stay as they are.
   Marks: small gain, small job, Joe answers.
   Open items: 7.
 
@@ -96,8 +98,9 @@ Nothing is open.
 
 **Left:**
 
-- 5: Joe says if a CV button still fits a site that is not a job search.
-  You get: The site stops asking for a CV download in three places, or you choose to keep it.
+- 5: Joe answers: does the "Download CV" button stay on joet.build, now that the site is not a job search?
+  Today the button is in three places: the top bar, the first screen and the closing section. The site's own brief says no button may read as applying for something. The CV file was last replaced on 2026-05-20.
+  You get: If you say no, Claude takes the button out of all three places. If you say yes, the button stays and the question is closed.
   Marks: middle gain, small job, Joe answers.
   Open items: 7.
 
@@ -105,7 +108,7 @@ Nothing is open.
 
 **Id:** WEB-F5
 **State:** half built
-**What it does:** When someone pastes the link into LinkedIn, a message or an email, the preview shows a title, a line about Joe and a picture.
+**What it does:** When someone pastes a link to joet.build into LinkedIn, a message or an email, the preview shows a title, a line about Joe and a picture.
 **Works for real when:** A link to the site, pasted into LinkedIn or a message, shows a picture of the new first screen.
 
 **Done:**
@@ -114,8 +117,9 @@ Nothing is open.
 
 **Left:**
 
-- 2: A picture for the preview, made from the new first screen. The files hold no picture for it today.
-  You get: A link you share shows a picture of the site, not a bare title.
+- 2: Claude makes a picture of the first screen of joet.build, to show when someone shares a link to the site.
+  Today each page of joet.build gives a title and a line about Joe to show with a shared link. The project's files hold no picture for it. Old notes say a picture of the first design still shows, and nobody opened the live site to check.
+  You get: A link you paste into LinkedIn, a message or an email shows a picture of your site as it looks now, with the title.
   Marks: big gain, small job, Claude does, must-have.
   Open items: 2.
 
@@ -134,8 +138,9 @@ Nothing is open.
 
 **Left:**
 
-- 5: Check every page on a real phone. Only a narrow test window was used so far.
-  You get: Proof that every page looks right on a real phone, where most shared links are opened.
+- 5: Joe opens the home page and the three case study pages of joet.build on his phone and tells Claude what looks wrong.
+  Today the site was only checked in a narrow test window on a computer, about 400 pixels wide. A check on a real phone has waited on the to-do list since 2026-04-04.
+  You get: You know if each of the four pages looks right on a real phone, where most shared links are opened. Claude gets a list of what to fix.
   Marks: middle gain, small job, Joe does.
   Open items: 1.
 
@@ -155,8 +160,9 @@ Nothing is open.
 
 **Left:**
 
-- 6: Take the old "open to roles" line out of the archived samples, or delete them.
-  You get: Nothing in the public project says you are looking for a job.
+- 6: Claude takes the line that says Joe is open to senior roles out of six old design sample pages, or deletes those pages.
+  Today six sample pages from the earlier design rounds are kept in the project, and anyone can read the project on GitHub. They still say Joe is open to senior roles. The live site stopped saying so on 2026-08-19. The six were kept on purpose, as a record.
+  You get: No page in the public project says you are looking for a job. Nothing changes on joet.build itself.
   Marks: small gain, small job, Claude does.
   Open items: 5.
 
@@ -164,7 +170,7 @@ Nothing is open.
 
 **Id:** WEB-F8
 **State:** built
-**What it does:** The site runs on Vercel at joet.build, and a push to GitHub puts it live.
+**What it does:** The site runs at joet.build on Vercel, a hosting service. Each change that Claude sends to GitHub shows on the live site with no other step.
 
 **Done:**
 
@@ -174,8 +180,9 @@ Nothing is open.
 
 **Left:**
 
-- 4: Mark the Marquee design as version 4.0, the way the earlier versions were marked.
-  You get: The live design has a version name, so it can be brought back like the three before it.
+- 4: Claude marks the Marquee design, the one now live on joet.build, as version 4.0 in the project's history and its list of changes.
+  Today versions 1.0, 2.0, 3.0 and 3.0.1 are marked. Marquee went live on 2026-08-19 and has no mark. The list of changes still files it as not released, and still says the live site is untouched.
+  You get: The live design has a version name, so Claude can bring it back later, the way it can with the earlier versions.
   Marks: small gain, small job, Claude does.
   Open items: 3.
 
@@ -187,15 +194,18 @@ Nothing is open.
 
 **Left:**
 
-- 1: Remove the pictures and starter files the site no longer uses.
-  You get: A tidier project. Nothing changes on the site.
+- 1: Claude deletes nine old picture files that no page of joet.build shows.
+  Today the project still holds four stock pictures that the hand-drawn diagrams replaced, and five small pictures that seem left over from setting the project up. No page shows any of them.
+  You get: Nothing you can see on joet.build. The project holds nine fewer files that nothing uses.
   Marks: small gain, small job, Claude does.
   Open items: 4.
-- 2: The notes on top of the project still describe the old dark site, and one still says the goal is a new job.
-  You get: A new session starts from the real site, and does not think the goal is a new job.
+- 2: Claude rewrites four out-of-date notes about the project so they describe joet.build as it is today.
+  Today the notes that a new Claude session reads first describe the old dark design, from before 2026-08-19. One still says the goal of the site is to land a new job.
+  You get: A new Claude session reads notes that match the live site. No note tells it that the goal of the site is a new job.
   Marks: middle gain, small job, Claude does.
   Open items: 6.
-- 3: Joe answers three questions: the AI project links, pages for the AI projects, and the CV button.
-  You get: Three choices are settled: the project links, pages for the projects, and the CV button.
+- 3: Joe answers three questions about joet.build, such as: does the "Download CV" button stay on the site?
+  Today three small choices wait for Joe. They are: where the three AI project cards lead, if those projects get pages of their own, and if the CV button stays. Each one is also a step of its own in this list.
+  You get: All three choices are written down, and Claude can start the work that follows from each one.
   Marks: middle gain, small job, Joe answers.
   Open items: 7.
