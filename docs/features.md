@@ -78,8 +78,10 @@ Nothing is open.
   Marks: middle gain, small job, Joe answers.
   Open items: 7.
 - 4: Joe answers: should each personal AI project get a page of its own on joet.build, like the three case studies?
+  Title: A page for each AI project on joet.build
   Today each of the three AI projects is one card on the home page, and each case study has a full page. The question has waited on the to-do list since April 2026. Nothing is built.
   You get: The question leaves the to-do list. If you say yes, Claude builds a page for each AI project. If you say no, the cards stay as they are.
+  If yes: Claude writes and builds three new pages for your public website. The question has waited since April 2026.
   Marks: roadmap, small gain, small job, Joe answers.
   Open items: 7.
 
