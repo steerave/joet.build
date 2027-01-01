@@ -104,7 +104,7 @@ Done looks like: `CLAUDE.md`, `README.md`, `WORKING_NOTES.md` and the memory not
 
 Found 2026-11-26, writing the feature list.
 
-1. **Should each AI project card open its own project?** Today all three cards in `components/AIProjects.tsx` open the GitHub profile, while the README says they link to the repos. Whether those projects are public is not known. Sets WEB-F3-3.
+1. **Should each AI project card open its own project?** Today all three cards in `components/AIProjects.tsx` open the GitHub profile, while the README says they link to the repos. Checked on GitHub 2027-01-01: `automated-search-pipeline` and `task-manager` are public, and `rental-tax-pipeline` is private. It is the repo of Joe's own tax project. So that card cannot open its project. Sets WEB-F3-3.
 2. **Should the AI projects get pages of their own**, like the case studies? It has been on the to-do list in `WORKING_NOTES.md` since April. Sets WEB-F3-4.
 3. **Does a "Download CV" button still fit?** It is in the top bar, on the first screen and in the closing section. `PRODUCT.md` says there must be no call to action "that reads as applying for something". The CV file was last replaced on 2026-05-20. Sets WEB-F4-5.
 

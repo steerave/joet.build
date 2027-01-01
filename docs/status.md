@@ -1,5 +1,12 @@
 # Project Status Log
 
+## 2027-01-01
+
+- The steps that wait for Joe were checked against the records (AgentOS item 78).
+- WEB-F9-3 is joined: its three questions are WEB-F3-3, WEB-F3-4 and WEB-F4-5 already.
+- WEB-F3-3 says which AI projects are public on GitHub: two are, and the rental tax one is private.
+- The site did not change. Left for Joe: nothing new.
+
 ## 2026-04-30
 
 **Done:**

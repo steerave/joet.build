@@ -73,7 +73,7 @@ Nothing is open.
 **Left:**
 
 - 3: Joe answers: should each of the three AI project cards on the home page of joet.build open its own project on GitHub?
-  Today all three cards open Joe's GitHub profile, not a project. No file says if the three projects are public on GitHub, and a visitor can open a project only when it is public.
+  Today all three cards open Joe's GitHub profile, not a project. Two of the three are public on GitHub: the job search tool and the task manager. The rental tax one is private, so a visitor cannot open it. Checked on 2027-01-01.
   You get: Claude knows where each card must lead. If you say yes, a visitor who clicks a card sees that one project, not your whole profile.
   Marks: middle gain, small job, Joe answers.
   Open items: 7.
@@ -206,8 +206,7 @@ Nothing is open.
   You get: A new Claude session reads notes that match the live site. No note tells it that the goal of the site is a new job.
   Marks: middle gain, small job, Claude does.
   Open items: 6.
-- 3: Joe answers three questions about joet.build, such as: does the "Download CV" button stay on the site?
-  Today three small choices wait for Joe. They are: where the three AI project cards lead, if those projects get pages of their own, and if the CV button stays. Each one is also a step of its own in this list.
-  You get: All three choices are written down, and Claude can start the work that follows from each one.
-  Marks: middle gain, small job, Joe answers.
-  Open items: 7.
+
+**Dropped:**
+
+- 3: The step "Joe answers three questions about joet.build". Dropped 2027-01-01: each of the three is a step of its own, so it is the same as WEB-F3-3, WEB-F3-4 and WEB-F4-5. The questions stay open there.
